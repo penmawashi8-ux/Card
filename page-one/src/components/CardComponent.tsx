@@ -10,10 +10,10 @@ const SUIT_SYMBOLS: Record<string, string> = {
 };
 
 const SUIT_COLORS: Record<string, string> = {
-  hearts: 'text-red-600',
-  diamonds: 'text-red-600',
-  clubs: 'text-stone-900',
-  spades: 'text-stone-900',
+  hearts: 'text-[#c22f2a]',
+  diamonds: 'text-[#c22f2a]',
+  clubs: 'text-[#4a3524]',
+  spades: 'text-[#4a3524]',
 };
 
 function getValueLabel(value: number): string {
@@ -53,10 +53,10 @@ export function CardComponent({
   const s = SIZES[size];
 
   const baseClasses = [
-    'relative rounded-lg border-2 inline-flex flex-col justify-between p-1 select-none transition-all duration-150',
-    selected ? 'border-yellow-400 -translate-y-3 shadow-lg shadow-yellow-400/60 ring-2 ring-yellow-400' : '',
-    highlight && !selected ? 'border-green-400 shadow-md shadow-green-400/40' : '',
-    !selected && !highlight ? 'border-gray-300' : '',
+ 'relative rounded-lg border-2 inline-flex flex-col justify-between p-1 select-none transition-all duration-150',
+    selected ? 'border-[#d8a01a] -translate-y-3 shadow-lg  ring-2 ring-[#d8a01a]' : '',
+    highlight && !selected ? 'border-[#2f8c43] shadow-md ' : '',
+    !selected && !highlight ? 'border-[#4a3524]' : '',
     disabled
       ? 'opacity-40 cursor-not-allowed'
       : onClick
@@ -75,13 +75,13 @@ export function CardComponent({
     // Card back
     return (
       <div
-        className={`${baseClasses} bg-blue-800 border-blue-600`}
+        className={`${baseClasses} bg-[#cf4b3c] border-2 border-[#4a3524]`}
         style={{
           width: s.w,
           height: s.h,
           backgroundImage:
-            'repeating-linear-gradient(45deg, #1e3a8a 0px, #1e3a8a 6px, #1d4ed8 6px, #1d4ed8 12px)',
-          boxShadow: '2px 2px 6px rgba(0,0,0,0.5)',
+ 'repeating-linear-gradient(45deg, #cf4b3c 0px, #cf4b3c 8px, #b43a2d 8px, #b43a2d 16px)',
+          boxShadow: '2px 2px 0 #4a3524',
         }}
         onClick={disabled ? undefined : onClick}
         role={onClick && !disabled ? 'button' : undefined}
@@ -89,8 +89,8 @@ export function CardComponent({
         onKeyDown={onClick && !disabled ? handleKey : undefined}
         aria-label="Card (face-down)"
       >
-        <div className="absolute inset-1 rounded border border-blue-400/30 flex items-center justify-center">
-          <span className="text-blue-300 opacity-50 font-bold text-xs">P1</span>
+        <div className="absolute inset-1 rounded border border-[#fff3d6]/60 flex items-center justify-center">
+          <span className="text-[#fff3d6] font-bold text-xs">P1</span>
         </div>
       </div>
     );
@@ -100,11 +100,11 @@ export function CardComponent({
   if (card.isJoker) {
     return (
       <div
-        className={`${baseClasses} bg-gradient-to-br from-purple-100 to-yellow-100 border-purple-400`}
+        className={`${baseClasses} bg-[#fffaf0] border-2 border-[#4a3524]`}
         style={{
           width: s.w,
           height: s.h,
-          boxShadow: '2px 2px 8px rgba(128,0,128,0.4)',
+          boxShadow: '2px 2px 0 #4a3524',
         }}
         onClick={disabled ? undefined : onClick}
         role={onClick && !disabled ? 'button' : undefined}
@@ -112,28 +112,28 @@ export function CardComponent({
         onKeyDown={onClick && !disabled ? handleKey : undefined}
         aria-label="Joker"
       >
-        <div className={`${s.text} font-bold leading-none text-purple-700`}>J</div>
+        <div className={`${s.text} font-bold leading-none text-[#7b4fc0]`}>J</div>
         <div className="absolute inset-0 flex items-center justify-center flex-col gap-0.5">
-          <span className="text-purple-600 font-black" style={{ fontSize: s.w * 0.32 }}>★</span>
+          <span className="text-[#7b4fc0] font-black" style={{ fontSize: s.w * 0.32 }}>★</span>
         </div>
-        <div className={`${s.jokerText} font-bold leading-none text-purple-700 self-end rotate-180`}>
+        <div className={`${s.jokerText} font-bold leading-none text-[#7b4fc0] self-end rotate-180`}>
           JOKER
         </div>
       </div>
     );
   }
 
-  const color = card.suit ? SUIT_COLORS[card.suit] : 'text-stone-900';
+  const color = card.suit ? SUIT_COLORS[card.suit] : 'text-[#4a3524]';
   const symbol = card.suit ? SUIT_SYMBOLS[card.suit] : '';
   const label = card.value ? getValueLabel(card.value) : '';
 
   return (
     <div
-      className={`${baseClasses} bg-amber-50`}
+      className={`${baseClasses} bg-[#fffaf0] border-2 border-[#4a3524]`}
       style={{
         width: s.w,
         height: s.h,
-        boxShadow: '2px 2px 6px rgba(0,0,0,0.4)',
+        boxShadow: '2px 2px 0 #4a3524',
       }}
       onClick={disabled ? undefined : onClick}
       role={onClick && !disabled ? 'button' : undefined}

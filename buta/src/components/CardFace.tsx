@@ -28,7 +28,7 @@ const SUIT_BIG_SIZE = {
 } as const;
 
 function getSuitColor(suit: Suit): string {
-  return isRedSuit(suit) ? 'text-red-600' : 'text-stone-900';
+  return isRedSuit(suit) ? 'text-[#c22f2a]' : 'text-[#4a3524]';
 }
 
 export default function CardFace({
@@ -51,11 +51,11 @@ export default function CardFace({
       onClick={onClick}
       disabled={disabled || !onClick}
       className={[
-        'relative rounded-lg select-none transition-all duration-150',
-        'bg-amber-50 border-2 shadow-md',
+ 'relative rounded-lg select-none transition-all duration-150',
+ 'bg-[#fffaf0] border-2',
         highlighted
-          ? 'border-yellow-400 shadow-yellow-400/50 shadow-lg ring-2 ring-yellow-400'
-          : 'border-yellow-700/60',
+          ? 'border-[#4a3524] ring-2 ring-[#d8a01a]'
+          : 'border-[#4a3524]',
         onClick && !disabled
           ? 'cursor-pointer hover:-translate-y-1 hover:shadow-lg active:scale-95'
           : 'cursor-default',

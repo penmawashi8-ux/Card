@@ -1,6 +1,7 @@
 'use client';
 
 import type { Card } from '@/types/game';
+import { Icon } from '@/components/Icon';
 
 interface CardCircleProps {
   circleCards: (Card | null)[];
@@ -35,7 +36,7 @@ export function CardCircle({ circleCards, onCardClick, disabled }: CardCirclePro
           return (
             <div
               key={i}
-              className="absolute rounded border border-dashed border-gray-500/30"
+              className="absolute rounded border-2 border-dashed border-[#4a3524]"
               style={{
                 width: 40,
                 height: 56,
@@ -55,8 +56,8 @@ export function CardCircle({ circleCards, onCardClick, disabled }: CardCirclePro
             tabIndex={disabled ? -1 : 0}
             aria-label={`場札 ${i + 1}枚目`}
             className={[
-              'absolute rounded-md border-2 transition-all duration-150',
-              'bg-blue-800 border-blue-500',
+ 'absolute rounded-md border-2 transition-all duration-150',
+ 'bg-[#cf4b3c] border-2 border-[#4a3524]',
               disabled
                 ? 'opacity-60 cursor-not-allowed'
                 : 'cursor-pointer hover:brightness-125 hover:z-10 hover:scale-110 active:scale-95',
@@ -68,9 +69,9 @@ export function CardCircle({ circleCards, onCardClick, disabled }: CardCirclePro
               top: y,
               transform: `rotate(${rotation}deg)`,
               transformOrigin: 'center',
-              boxShadow: '1px 1px 4px rgba(0,0,0,0.5)',
+              boxShadow: '1px 1px 0 #4a3524',
               backgroundImage:
-                'repeating-linear-gradient(45deg, #1e3a8a 0px, #1e3a8a 5px, #1d4ed8 5px, #1d4ed8 10px)',
+ 'repeating-linear-gradient(45deg, #cf4b3c 0px, #cf4b3c 8px, #b43a2d 8px, #b43a2d 16px)',
             }}
             onClick={() => !disabled && onCardClick(i)}
             onKeyDown={(e) => {
@@ -78,7 +79,7 @@ export function CardCircle({ circleCards, onCardClick, disabled }: CardCirclePro
             }}
           >
             <div className="w-full h-full flex items-center justify-center">
-              <span className="text-blue-300/50 text-xs select-none">🐷</span>
+              <Icon name="pig" size={13} className="text-[#5c4733] opacity-70" />
             </div>
           </div>
         );
@@ -89,8 +90,8 @@ export function CardCircle({ circleCards, onCardClick, disabled }: CardCirclePro
         className="absolute flex flex-col items-center justify-center pointer-events-none"
         style={{ left: cx - 36, top: cy - 36, width: 72, height: 72 }}
       >
-        <div className="text-3xl leading-none">🐷</div>
-        <div className="text-xs font-bold text-green-300 mt-1">{remaining}枚</div>
+        <Icon name="pig" size={30} className="text-[#4a3524]" />
+        <div className="text-xs font-bold text-[#5c4733] mt-1">{remaining}枚</div>
       </div>
     </div>
   );

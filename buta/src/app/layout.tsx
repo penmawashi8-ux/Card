@@ -1,11 +1,26 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { HandoffBridge } from '@/components/HandoffBridge';
 import { SITE_URL as siteUrl } from '@/lib/siteUrl';
 
-const inter = Inter({ subsets: ['latin'] });
+import { Zen_Kaku_Gothic_New, Zen_Maru_Gothic } from 'next/font/google';
+
+// サイト共通の書体。next/font は取得したファイルを自前で配信するので、
+// 表示のときに Google へ取りに行かず、文字の入れ替わり（ちらつき）も出ない。
+// 本文は角ゴシック、見出しは丸ゴシック。駄菓子屋の値札の字に寄せている。
+const bodyFont = Zen_Kaku_Gothic_New({
+  weight: ['400', '500', '700'],
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+});
+const headFont = Zen_Maru_Gothic({
+  weight: ['700', '900'],
+  subsets: ['latin'],
+  variable: '--font-head',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -14,18 +29,18 @@ export const metadata: Metadata = {
     template: '%s | ぶたのしっぽ',
   },
   description:
-    'ぶたのしっぽ（Pig\'s Tail）を無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。スートが一致したらペナルティ──手札を最も少なく保てたプレイヤーの勝ち。スマホでもすぐ遊べます。',
+ 'ぶたのしっぽ（Pig\'s Tail）を無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。スートが一致したらペナルティ──手札を最も少なく保てたプレイヤーの勝ち。スマホでもすぐ遊べます。',
   keywords: [
-    'ぶたのしっぽ',
-    '豚のしっぽ',
-    'ぶたのしっぽ ゲーム',
-    'Pig\'s Tail',
-    'buta no shippo',
-    'トランプゲーム',
-    '無料カードゲーム',
-    'オンラインカードゲーム',
-    'CPU対戦',
-    'ブラウザゲーム',
+ 'ぶたのしっぽ',
+ '豚のしっぽ',
+ 'ぶたのしっぽ ゲーム',
+ 'Pig\'s Tail',
+ 'buta no shippo',
+ 'トランプゲーム',
+ '無料カードゲーム',
+ 'オンラインカードゲーム',
+ 'CPU対戦',
+ 'ブラウザゲーム',
   ],
   openGraph: {
     type: 'website',
@@ -33,7 +48,7 @@ export const metadata: Metadata = {
     siteName: 'ぶたのしっぽ',
     title: 'ぶたのしっぽ – 無料トランプゲーム | CPU・オンライン対戦',
     description:
-      'ぶたのしっぽを無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。スマホでもすぐ遊べる本格トランプゲーム。',
+ 'ぶたのしっぽを無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。スマホでもすぐ遊べる本格トランプゲーム。',
     images: [
       {
         url: '/opengraph-image',
@@ -48,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ぶたのしっぽ – 無料トランプゲーム',
     description:
-      'ぶたのしっぽを無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。',
+ 'ぶたのしっぽを無料でブラウザプレイ！3〜6人対応、CPU 3段階難易度、オンライン対戦対応。',
     images: ['/opengraph-image'],
   },
   // このサブドメインはゲーム本体で、クローラーが読める本文が150字ほどしかない。
@@ -76,8 +91,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className="h-full">
-      <body className={`${inter.className} h-full antialiased`}>
+    <html lang="ja" className={`h-full ${bodyFont.variable} ${headFont.variable}`}>
+      <body className="h-full antialiased">
         {children}
         <UpdateBanner />
         <HandoffBridge />

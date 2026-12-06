@@ -51,18 +51,18 @@ export default function GameBoard({
     <div className="h-dvh flex flex-col felt-table overflow-hidden select-none">
 
       {/* ── Top bar ─────────────────────────────────────────────── */}
-      <div className="shrink-0 flex items-center justify-between px-3 py-1.5 bg-black/30 gap-2">
-        <span className="text-white/60 text-xs font-mono shrink-0">
-          R<span className="text-yellow-300 font-bold">{state.round}</span>/{state.totalRounds}
+      <div className="shrink-0 flex items-center justify-between px-3 py-1.5 bg-[#fdeec9] gap-2">
+        <span className="text-[#5c4733] text-xs font-mono shrink-0">
+          R<span className="text-[#5c4733] font-bold">{state.round}</span>/{state.totalRounds}
         </span>
-        <span className={`text-xs font-medium text-center truncate flex-1 ${isHumanTurn ? 'text-yellow-300' : 'text-white/70'}`}>
+        <span className={`text-xs font-medium text-center truncate flex-1 ${isHumanTurn ? 'text-[#5c4733]' : 'text-[#4a3524]'}`}>
           {state.message}
         </span>
         <SoundToggle />
       </div>
 
       {/* ── Opponents ───────────────────────────────────────────── */}
-      <div className="shrink-0 flex justify-around items-center px-2 py-1.5 gap-1 bg-black/15">
+      <div className="shrink-0 flex justify-around items-center px-2 py-1.5 gap-1 bg-[#fffaf0]">
         {opponents.map(({ player: p, idx }) => {
           const isCurrent = state.currentPlayerIndex === idx;
           return (
@@ -70,23 +70,23 @@ export default function GameBoard({
               key={idx}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                 isCurrent
-                  ? 'bg-yellow-400 text-stone-900 shadow-md shadow-yellow-400/40'
-                  : 'glass text-white/80'
+                  ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                  : 'glass text-[#4a3524]'
               }`}
             >
               {isCurrent && (
-                <span className="w-1.5 h-1.5 rounded-full bg-stone-900 animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#fff3d6] animate-pulse shrink-0" />
               )}
               <span className="truncate max-w-[5rem]">{p.name}</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] shrink-0 ${
-                  isCurrent ? 'bg-stone-900/20' : 'bg-white/15'
+                  isCurrent ? 'bg-[#fff3d6]' : 'bg-[#fdeec9]'
                 }`}
               >
                 {p.hand.length}枚
               </span>
               {p.pageOneDeclared && (
-                <span className="bg-orange-500 text-white px-1 rounded text-[10px] font-bold shrink-0">
+                <span className="bg-[#c55220] text-[#fffaf0] px-1 rounded text-[10px] font-bold shrink-0">
                   P1
                 </span>
               )}
@@ -113,38 +113,38 @@ export default function GameBoard({
       </div>
 
       {/* ── Human player ─────────────────────────────────────────── */}
-      <div className="shrink-0 bg-black/25 px-3 pt-2 pb-3">
+      <div className="shrink-0 bg-[#fdeec9] px-3 pt-2 pb-3">
         {/* Info row */}
         <div className="flex items-center justify-between mb-1.5">
           <div
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-semibold transition-all ${
               isHumanTurn
-                ? 'bg-yellow-400 text-stone-900 shadow-md shadow-yellow-400/30'
-                : 'glass text-white/80'
+                ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                : 'glass text-[#4a3524]'
             }`}
           >
             {isHumanTurn && (
-              <span className="w-1.5 h-1.5 rounded-full bg-stone-900 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#fff3d6] animate-pulse" />
             )}
             <span>{human.name}</span>
             <span
               className={`text-xs px-1.5 py-0.5 rounded-full ${
-                isHumanTurn ? 'bg-stone-900/20' : 'bg-white/10'
+                isHumanTurn ? 'bg-[#fff3d6]' : 'bg-[#fffaf0]'
               }`}
             >
               {human.hand.length}枚
             </span>
             {human.pageOneDeclared && (
-              <span className="bg-orange-500 text-white px-1 py-0.5 rounded text-xs font-bold">
+              <span className="bg-[#c55220] text-[#fffaf0] px-1 py-0.5 rounded text-xs font-bold">
                 P1
               </span>
             )}
           </div>
-          <span className="text-xs text-white/50">
+          <span className="text-xs text-[#5c4733]">
             スコア:{' '}
             <span
               className={`font-bold ${
-                human.score >= 0 ? 'text-green-400' : 'text-red-400'
+                human.score >= 0 ? 'text-[#5c4733]' : 'text-[#5c4733]'
               }`}
             >
               {human.score > 0 ? '+' : ''}
@@ -158,7 +158,7 @@ export default function GameBoard({
           <button
             type="button"
             onClick={onDeclarePageOne}
-            className="w-full mb-2 py-2 bg-orange-500 hover:bg-orange-400 active:scale-95 text-white font-bold text-base rounded-xl transition-all shadow-lg shadow-orange-500/30"
+            className="w-full mb-2 py-2 bg-[#c55220] hover:bg-[#a8471a] active:scale-95 text-[#fffaf0] font-bold text-base rounded-xl transition-all shadow-lg "
           >
             ページワン！宣言
           </button>
@@ -167,7 +167,7 @@ export default function GameBoard({
         {/* Hand */}
         <div className="flex gap-1.5 overflow-x-auto pb-0.5">
           {human.hand.length === 0 ? (
-            <div className="text-white/30 text-sm py-3 w-full text-center">
+            <div className="text-[#5c4733] text-sm py-3 w-full text-center">
               手札なし
             </div>
           ) : (

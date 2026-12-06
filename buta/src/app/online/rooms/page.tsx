@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Icon } from '@/components/Icon';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { Room } from '@/types/game';
@@ -79,19 +80,19 @@ export default function RoomsPage() {
         {/* Header */}
         <Link
           href="/online"
-          className="inline-flex items-center gap-1 text-white/60 hover:text-white text-sm mb-6 transition-colors"
+          className="inline-flex items-center gap-1 text-[#5c4733] hover:text-[#4a3524] text-sm mb-6 transition-colors"
         >
           ← オンライン対戦へ戻る
         </Link>
 
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h1 className="text-xl font-bold text-white">野良対戦</h1>
-            <p className="text-green-300 text-xs mt-0.5">待機中のルームに参加しよう</p>
+            <h1 className="text-xl font-bold text-[#4a3524]">野良対戦</h1>
+            <p className="text-[#5c4733] text-xs mt-0.5">待機中のルームに参加しよう</p>
           </div>
           {!loading && (
-            <div className="flex items-center gap-1.5 text-green-400 text-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[#5c4733] text-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2f8c43] animate-pulse" />
               リアルタイム更新中
             </div>
           )}
@@ -99,8 +100,8 @@ export default function RoomsPage() {
 
         {/* Not configured */}
         {!isSupabaseEnabled && (
-          <div className="bg-yellow-900/40 border border-yellow-500/30 rounded-2xl p-6 text-center">
-            <p className="text-yellow-300 text-sm">オンライン機能が設定されていません。</p>
+          <div className="bg-[#ffe9a8] border-2 border-[#4a3524] rounded-2xl p-6 text-center">
+            <p className="text-[#4a3524] text-sm">オンライン機能が設定されていません。</p>
           </div>
         )}
 
@@ -108,20 +109,20 @@ export default function RoomsPage() {
         {isSupabaseEnabled && loading && (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white/5 rounded-2xl h-20 animate-pulse" />
+              <div key={i} className="bg-[#fffaf0] rounded-2xl h-20 animate-pulse" />
             ))}
           </div>
         )}
 
         {/* Empty state */}
         {isSupabaseEnabled && !loading && rooms.length === 0 && (
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
-            <div className="text-4xl mb-3">🎴</div>
-            <p className="text-white/60 text-sm mb-1">現在募集中のルームはありません</p>
-            <p className="text-white/40 text-xs mb-5">あなたがルームを作って友達を待ちましょう！</p>
+          <div className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl p-8 text-center">
+            <Icon name="cards" size={40} className="mx-auto mb-3" />
+            <p className="text-[#5c4733] text-sm mb-1">現在募集中のルームはありません</p>
+            <p className="text-[#5c4733] text-xs mb-5">あなたがルームを作って友達を待ちましょう！</p>
             <Link
               href="/online"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 hover:bg-green-500 text-white text-sm font-bold rounded-xl transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2f8c43] hover:bg-[#246b33] text-[#fffaf0] text-sm font-bold rounded-xl transition-all"
             >
               ルームを作る →
             </Link>
@@ -139,30 +140,31 @@ export default function RoomsPage() {
               return (
                 <div
                   key={room.id}
-                  className="bg-white/8 border border-white/15 rounded-2xl overflow-hidden transition-all"
+                  className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl overflow-hidden transition-all"
                 >
                   {/* Room summary row */}
                   <button
                     type="button"
                     onClick={() => isExpanded ? setExpandedRoomId(null) : openRoom(room.id)}
-                    className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-white/5 active:bg-white/10 transition-colors"
+                    className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-[#fffaf0] active:bg-[#fffaf0] transition-colors"
                   >
                     {/* Lock icon */}
                     <div className="text-lg shrink-0">
-                      {room.isPublic ? '🟢' : '🔒'}
+                      <Icon name={room.isPublic ? 'open' : 'lock'} size={13} />
                     </div>
 
                     {/* Room info */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-white font-semibold text-sm truncate">
-                          👑 {room.hostName || '名前なし'}
+                        <span className="text-[#4a3524] font-semibold text-sm truncate">
+                          <Icon name="crown" size={13} className="inline-block align-[-2px] mr-1" />
+                          {room.hostName || '名前なし'}
                         </span>
                         {!room.isPublic && (
-                          <span className="text-yellow-400/80 text-xs shrink-0">🔒</span>
+                          <Icon name="lock" size={13} className="shrink-0 text-[#8f6305]" />
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 text-white/45 text-xs flex-wrap">
+                      <div className="flex items-center gap-1.5 text-[#5c4733] text-xs flex-wrap">
                         <span>{humanCount}/{maxCount}人</span>
                         <span>·</span>
                         <span>{room.settings.rounds}ラウンド</span>
@@ -173,7 +175,7 @@ export default function RoomsPage() {
                           </>
                         )}
                         <span>·</span>
-                        <span className="font-mono text-white/30">{room.code}</span>
+                        <span className="font-mono text-[#5c4733]">{room.code}</span>
                         <span>·</span>
                         <span>{relativeTime(room.createdAt)}</span>
                       </div>
@@ -181,7 +183,7 @@ export default function RoomsPage() {
 
                     {/* Chevron */}
                     <span
-                      className={`text-white/30 text-sm transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
+                      className={`text-[#5c4733] text-sm transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
                     >
                       ▾
                     </span>
@@ -189,35 +191,35 @@ export default function RoomsPage() {
 
                   {/* Expanded join form */}
                   {isExpanded && (
-                    <div className="border-t border-white/10 px-4 py-4 space-y-3 bg-black/20">
+                    <div className="border-t border-[#4a3524] px-4 py-4 space-y-3 bg-[#fdeec9]">
                       {joinError && (
-                        <div className="bg-red-900/60 border border-red-500/40 rounded-xl px-3 py-2 text-red-300 text-xs text-center">
+                        <div className="bg-[#e68078] border-2 border-[#4a3524] rounded-xl px-3 py-2 text-[#5c4733] text-xs text-center">
                           {joinError}
                         </div>
                       )}
 
                       <div>
-                        <label className="block text-white/55 text-xs mb-1">あなたの名前</label>
+                        <label className="block text-[#5c4733] text-xs mb-1">あなたの名前</label>
                         <input
                           type="text"
                           value={joinName}
                           onChange={(e) => setJoinName(e.target.value)}
                           maxLength={16}
                           placeholder="空白でランダム名"
-                          className="w-full bg-white/10 text-white placeholder-white/25 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+                          className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
                         />
                       </div>
 
                       {!room.isPublic && (
                         <div>
-                          <label className="block text-white/55 text-xs mb-1">パスワード</label>
+                          <label className="block text-[#5c4733] text-xs mb-1">パスワード</label>
                           <input
                             type="text"
                             value={joinPassword}
                             onChange={(e) => setJoinPassword(e.target.value)}
                             maxLength={20}
                             placeholder="パスワードを入力"
-                            className="w-full bg-white/10 text-white placeholder-white/25 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+                            className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
                           />
                         </div>
                       )}
@@ -226,7 +228,7 @@ export default function RoomsPage() {
                         <button
                           type="button"
                           onClick={() => setExpandedRoomId(null)}
-                          className="flex-1 py-2 text-white/50 hover:text-white/80 text-sm transition-colors"
+                          className="flex-1 py-2 text-[#5c4733] hover:text-[#4a3524] text-sm transition-colors"
                         >
                           キャンセル
                         </button>
@@ -234,7 +236,7 @@ export default function RoomsPage() {
                           type="button"
                           onClick={() => handleJoin(room)}
                           disabled={joining || (!room.isPublic && !joinPassword.trim())}
-                          className="flex-[2] py-2.5 bg-yellow-500 hover:bg-yellow-400 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-stone-900 font-bold text-sm rounded-xl transition-all"
+                          className="flex-[2] py-2.5 bg-[#ffd277] hover:bg-[#ffdf9c] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#4a3524] font-bold text-sm rounded-xl transition-all"
                         >
                           {joining ? '参加中…' : '参加する'}
                         </button>
@@ -248,11 +250,11 @@ export default function RoomsPage() {
         )}
 
         {/* Code join fallback */}
-        <div className="mt-8 pt-6 border-t border-white/10 text-center">
-          <p className="text-white/35 text-xs mb-3">コードを知っている場合</p>
+        <div className="mt-8 pt-6 border-t border-[#4a3524] text-center">
+          <p className="text-[#5c4733] text-xs mb-3">コードを知っている場合</p>
           <Link
             href="/online"
-            className="text-white/50 hover:text-white text-sm underline underline-offset-2 transition-colors"
+            className="text-[#5c4733] hover:text-[#4a3524] text-sm underline underline-offset-2 transition-colors"
           >
             ルームコードで参加する
           </Link>

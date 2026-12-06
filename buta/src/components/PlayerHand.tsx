@@ -44,10 +44,10 @@ export default function PlayerHand({
   return (
     <div
       className={[
-        'rounded-xl p-3 transition-all duration-300',
+ 'rounded-xl p-3 transition-all duration-300',
         isCurrentPlayer
-          ? 'bg-yellow-400/20 border-2 border-yellow-400/60 shadow-yellow-400/20 shadow-lg'
-          : 'bg-white/5 border border-white/10',
+          ? 'bg-[#ffd277] border-2 border-[#4a3524]  shadow-lg'
+          : 'bg-[#fffaf0] border-2 border-[#4a3524]',
         showPenaltyHighlight ? 'animate-penalty-shake' : '',
       ].join(' ')}
     >
@@ -55,31 +55,31 @@ export default function PlayerHand({
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           {isCurrentPlayer && (
-            <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#d8a01a] animate-pulse" />
           )}
           <span
             className={`font-semibold text-sm ${
-              isCurrentPlayer ? 'text-yellow-300' : 'text-white/70'
+              isCurrentPlayer ? 'text-[#5c4733]' : 'text-[#4a3524]'
             }`}
           >
             {player.name}
           </span>
           {player.type === 'cpu' && (
-            <span className="text-xs text-white/40 bg-white/10 px-1.5 py-0.5 rounded">
+            <span className="text-xs text-[#5c4733] bg-[#fffaf0] px-1.5 py-0.5 rounded">
               CPU
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2 text-xs text-white/50">
+        <div className="flex items-center gap-2 text-xs text-[#5c4733]">
           <span>今回 {player.hand.length}枚</span>
-          <span className="text-white/30">|</span>
+          <span className="text-[#5c4733]">|</span>
           <span>累計 {player.totalPenaltyCount}枚</span>
         </div>
       </div>
 
       {/* Hand cards */}
       {!hasCards ? (
-        <div className="text-white/30 text-xs italic py-1">ペナルティなし</div>
+        <div className="text-[#5c4733] text-xs italic py-1">ペナルティなし</div>
       ) : isHumanControlled ? (
         /* Human player – show cards face-up */
         <div className="flex flex-wrap gap-1.5">
@@ -90,7 +90,7 @@ export default function PlayerHand({
               <div
                 key={card.id}
                 className={[
-                  'relative',
+ 'relative',
                   flippingCardId === card.id ? 'animate-card-lift' : '',
                 ].join(' ')}
               >
@@ -103,7 +103,8 @@ export default function PlayerHand({
                 />
                 {canPlay && !safe && (
                   <span
-                    className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full
+                    className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#c22f2a] rounded-full
+                               border border-[#4a3524]
                                flex items-center justify-center text-white text-[8px] font-bold"
                     title="Playing this card will cause a penalty"
                   >
@@ -125,11 +126,11 @@ export default function PlayerHand({
             )}
           </div>
           {player.hand.length > 5 && (
-            <span className="text-white/60 text-sm font-bold">
+            <span className="text-[#5c4733] text-sm font-bold">
               +{player.hand.length - 5}
             </span>
           )}
-          <span className="ml-1 text-white/40 text-xs">
+          <span className="ml-1 text-[#5c4733] text-xs">
             （{player.hand.length}枚）
           </span>
         </div>

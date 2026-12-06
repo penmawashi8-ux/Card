@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useId } from 'react';
+import { Icon } from '@/components/Icon';
 import { useRouter, useParams } from 'next/navigation';
 import type { GameState, Room, PlayerSetupConfig } from '@/types/game';
 import { initializeGame } from '@/lib/gameLogic';
@@ -78,7 +79,7 @@ export default function OnlineRoomPage() {
   if (loading) {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center">
-        <div className="text-white/60 text-lg animate-pulse">読み込み中…</div>
+        <div className="text-[#5c4733] text-lg animate-pulse">読み込み中…</div>
       </div>
     );
   }
@@ -87,8 +88,8 @@ export default function OnlineRoomPage() {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center p-4">
         <div className="glass p-8 max-w-sm w-full text-center">
-          <div className="text-4xl mb-4">⚠️</div>
-          <p className="text-white/80 mb-6">{error ?? 'ルームが見つかりません。'}</p>
+          <Icon name="warn" size={40} className="mx-auto mb-4" />
+          <p className="text-[#4a3524] mb-6">{error ?? 'ルームが見つかりません。'}</p>
           <button onClick={() => router.push('/online')} className="btn-primary w-full">
             ロビーへ戻る
           </button>
@@ -156,56 +157,56 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
     <div className="min-h-screen felt-table flex flex-col items-center justify-center p-4">
       <div className="glass p-6 max-w-sm w-full">
         <div className="text-center mb-6">
-          <p className="text-white/50 text-xs mb-1">ルームコード</p>
-          <div className="text-4xl font-mono font-bold text-yellow-400 tracking-widest">
+          <p className="text-[#5c4733] text-xs mb-1">ルームコード</p>
+          <div className="text-4xl font-mono font-bold text-[#5c4733] tracking-widest">
             {room.code}
           </div>
-          <p className="text-white/40 text-xs mt-1">友達にこのコードを共有してください</p>
+          <p className="text-[#5c4733] text-xs mt-1">友達にこのコードを共有してください</p>
         </div>
 
         <div className="mb-6">
-          <p className="text-white/60 text-xs uppercase tracking-wider mb-2">
+          <p className="text-[#5c4733] text-xs uppercase tracking-wider mb-2">
             参加者 ({room.players.length}/{room.settings.playerCount}人)
           </p>
           <div className="space-y-2">
             {room.players.map((p) => (
-              <div key={p.id} className="flex items-center gap-2 bg-white/5 rounded-lg px-3 py-2">
-                <span className="text-sm">{p.isHost ? '👑' : '👤'}</span>
-                <span className="text-white/80 text-sm flex-1">{p.name}</span>
-                {p.id === playerId && <span className="text-xs text-green-400">あなた</span>}
+              <div key={p.id} className="flex items-center gap-2 bg-[#fffaf0] rounded-lg px-3 py-2">
+                <Icon name={p.isHost ? 'crown' : 'user'} size={14} />
+                <span className="text-[#4a3524] text-sm flex-1">{p.name}</span>
+                {p.id === playerId && <span className="text-xs text-[#5c4733]">あなた</span>}
               </div>
             ))}
             {room.players.length < room.settings.playerCount && (
-              <div className="text-white/30 text-xs text-center py-2 animate-pulse">
+              <div className="text-[#5c4733] text-xs text-center py-2 animate-pulse">
                 あと{room.settings.playerCount - room.players.length}人待っています… (CPUが補填されます)
               </div>
             )}
           </div>
         </div>
 
-        <div className="bg-black/20 rounded-xl px-4 py-3 mb-6 text-xs text-white/50 space-y-1">
-          <p>ラウンド数: <span className="text-white/70">{room.settings.rounds}回</span></p>
-          <p>プレイヤー数: <span className="text-white/70">{room.settings.playerCount}人</span></p>
-          <p>自動ページワン: <span className="text-white/70">{room.settings.autoPageOne ? 'あり' : 'なし'}</span></p>
-          <p>ジョーカー上がり禁止: <span className="text-white/70">{room.settings.banJokerWin ? 'あり' : 'なし'}</span></p>
+        <div className="bg-[#fdeec9] rounded-xl px-4 py-3 mb-6 text-xs text-[#5c4733] space-y-1">
+          <p>ラウンド数: <span className="text-[#4a3524]">{room.settings.rounds}回</span></p>
+          <p>プレイヤー数: <span className="text-[#4a3524]">{room.settings.playerCount}人</span></p>
+          <p>自動ページワン: <span className="text-[#4a3524]">{room.settings.autoPageOne ? 'あり' : 'なし'}</span></p>
+          <p>ジョーカー上がり禁止: <span className="text-[#4a3524]">{room.settings.banJokerWin ? 'あり' : 'なし'}</span></p>
         </div>
 
         <div className="space-y-2">
           {isHost ? (
             <button
               onClick={onStartGame}
-              className="w-full py-3 bg-yellow-500 hover:bg-yellow-400 active:scale-95 text-stone-900 font-bold rounded-xl transition-all"
+              className="w-full py-3 bg-[#ffd277] hover:bg-[#ffdf9c] active:scale-95 text-[#4a3524] font-bold rounded-xl transition-all"
             >
               ゲームを開始する
             </button>
           ) : (
-            <p className="text-center text-white/40 text-sm py-2 animate-pulse">
+            <p className="text-center text-[#5c4733] text-sm py-2 animate-pulse">
               ホストがゲームを開始するのを待っています…
             </p>
           )}
           <button
             onClick={onLeave}
-            className="w-full py-2 text-white/40 hover:text-white/70 text-sm transition-colors"
+            className="w-full py-2 text-[#5c4733] hover:text-[#4a3524] text-sm transition-colors"
           >
             退出する
           </button>
@@ -251,10 +252,10 @@ function ActiveOnlineGame({
 
   return (
     <div className="min-h-screen felt-table relative">
-      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-black/30 backdrop-blur-sm border-b border-white/10">
+      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-[#fdeec9] border-b border-[#4a3524]">
         <div className="flex items-center gap-2">
-          <span className="text-white font-bold text-lg hidden sm:block">ページワン</span>
-          <span className="text-green-400 text-xs bg-green-900/60 px-2 py-0.5 rounded-full">
+          <span className="text-[#4a3524] font-bold text-lg hidden sm:block">ページワン</span>
+          <span className="text-[#5c4733] text-xs bg-[#82b57e] px-2 py-0.5 rounded-full">
             オンライン
           </span>
         </div>

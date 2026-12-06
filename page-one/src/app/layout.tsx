@@ -1,10 +1,25 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { HandoffBridge } from '@/components/HandoffBridge';
 
-const inter = Inter({ subsets: ['latin'] });
+import { Zen_Kaku_Gothic_New, Zen_Maru_Gothic } from 'next/font/google';
+
+// サイト共通の書体。next/font は取得したファイルを自前で配信するので、
+// 表示のときに Google へ取りに行かず、文字の入れ替わり（ちらつき）も出ない。
+// 本文は角ゴシック、見出しは丸ゴシック。駄菓子屋の値札の字に寄せている。
+const bodyFont = Zen_Kaku_Gothic_New({
+  weight: ['400', '500', '700'],
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+});
+const headFont = Zen_Maru_Gothic({
+  weight: ['700', '900'],
+  subsets: ['latin'],
+  variable: '--font-head',
+  display: 'swap',
+});
 
 import { SITE_URL as siteUrl } from '@/lib/siteUrl';
 
@@ -15,18 +30,18 @@ export const metadata: Metadata = {
     template: '%s | ページワン',
   },
   description:
-    'ページワン（Page One）を無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。手札1枚で「ページワン！」宣言を忘れずに。スマホでもすぐ遊べます。',
+ 'ページワン（Page One）を無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。手札1枚で「ページワン！」宣言を忘れずに。スマホでもすぐ遊べます。',
   keywords: [
-    'ページワン',
-    'ページワン ゲーム',
-    'Page One',
-    'ページワン カードゲーム',
-    'トリックテイキング',
-    'トランプゲーム',
-    '無料カードゲーム',
-    'オンラインカードゲーム',
-    'CPU対戦',
-    'ブラウザゲーム',
+ 'ページワン',
+ 'ページワン ゲーム',
+ 'Page One',
+ 'ページワン カードゲーム',
+ 'トリックテイキング',
+ 'トランプゲーム',
+ '無料カードゲーム',
+ 'オンラインカードゲーム',
+ 'CPU対戦',
+ 'ブラウザゲーム',
   ],
   openGraph: {
     type: 'website',
@@ -34,7 +49,7 @@ export const metadata: Metadata = {
     siteName: 'ページワン',
     title: 'ページワン – 無料トリックテイキングカードゲーム | CPU・オンライン対戦',
     description:
-      'ページワンを無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。スマホでもすぐ遊べます。',
+ 'ページワンを無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。スマホでもすぐ遊べます。',
     images: [
       {
         url: '/opengraph-image',
@@ -49,7 +64,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ページワン – 無料トリックテイキングカードゲーム',
     description:
-      'ページワンを無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。',
+ 'ページワンを無料でブラウザプレイ！53枚を使うトリックテイキングゲーム。3〜4人対応、CPU対戦、オンライン対戦対応。',
     images: ['/opengraph-image'],
   },
   // このサブドメインはゲーム本体で、クローラーが読める本文が140字ほどしかない。
@@ -77,8 +92,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className="h-full">
-      <body className={`${inter.className} h-full antialiased`}>
+    <html lang="ja" className={`h-full ${bodyFont.variable} ${headFont.variable}`}>
+      <body className="h-full antialiased">
         {children}
         <UpdateBanner />
         <HandoffBridge />

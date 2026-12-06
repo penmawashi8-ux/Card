@@ -38,9 +38,9 @@ export default function GameBoard({
     <div className="flex flex-col gap-3 w-full max-w-4xl mx-auto px-4 py-3 pb-[max(env(safe-area-inset-bottom,0px),16px)]">
       {/* ── Status bar ──────────────────────────────────────────────── */}
       <div className="flex items-center justify-between glass px-4 py-2">
-        <div className="text-white/80 text-sm">
+        <div className="text-[#4a3524] text-sm">
           ラウンド{' '}
-          <span className="font-bold text-yellow-300">
+          <span className="font-bold text-[#5c4733]">
             {state.currentRound}
           </span>{' '}
           / {state.settings.rounds}
@@ -49,22 +49,22 @@ export default function GameBoard({
         <div className="flex items-center gap-2">
           <div
             className={`w-2.5 h-2.5 rounded-full ${
-              isHumanTurn ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'
+              isHumanTurn ? 'bg-[#d8a01a] animate-pulse' : 'bg-[#2f8c43]'
             }`}
           />
-          <span className="text-white/80 text-sm font-medium">
+          <span className="text-[#4a3524] text-sm font-medium">
             {currentPlayer.name}のターン
           </span>
           {currentPlayer.type === 'cpu' && (
-            <span className="text-xs text-white/50 animate-pulse">
+            <span className="text-xs text-[#5c4733] animate-pulse">
               考え中…
             </span>
           )}
         </div>
 
-        <div className="text-white/60 text-xs">
+        <div className="text-[#5c4733] text-xs">
           {state.settings.penaltyOnSameNumber && (
-            <span className="bg-red-600/30 text-red-300 px-2 py-0.5 rounded text-xs border border-red-500/30">
+            <span className="bg-[#f2baa7] text-[#5c4733] px-2 py-0.5 rounded text-xs border-2 border-[#4a3524]">
               Same # = Penalty
             </span>
           )}
@@ -80,27 +80,27 @@ export default function GameBoard({
             <div
               key={player.id}
               className={[
-                'flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs transition-colors duration-200',
+ 'flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs transition-colors duration-200',
                 isCurrent
-                  ? 'bg-yellow-400/20 border border-yellow-400/40 text-yellow-300'
-                  : 'bg-white/5 border border-white/10 text-white/50',
+                  ? 'bg-[#ffd277] border-2 border-[#4a3524] text-[#5c4733]'
+                  : 'bg-[#fffaf0] border-2 border-[#4a3524] text-[#5c4733]',
               ].join(' ')}
             >
               {isCurrent && (
-                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d8a01a] animate-pulse shrink-0" />
               )}
               <span className="max-w-[5rem] truncate font-medium">{player.name}</span>
               {player.type === 'cpu' && (
-                <span className="text-[10px] text-white/30 shrink-0">CPU</span>
+                <span className="text-[10px] text-[#5c4733] shrink-0">CPU</span>
               )}
               <span
                 className={[
-                  'ml-0.5 px-1.5 rounded text-[10px] font-bold shrink-0',
+ 'ml-0.5 px-1.5 rounded text-[10px] font-bold shrink-0',
                   handCount > 0
                     ? isCurrent
-                      ? 'bg-yellow-500/40 text-yellow-200'
-                      : 'bg-white/15 text-white/70'
-                    : 'bg-white/5 text-white/30',
+                      ? 'bg-[#ffd277] text-[#5c4733]'
+                      : 'bg-[#fdeec9] text-[#4a3524]'
+                    : 'bg-[#fffaf0] text-[#5c4733]',
                 ].join(' ')}
               >
                 {handCount}
@@ -132,13 +132,13 @@ export default function GameBoard({
       {/* ── Turn instruction banner ──────────────────────────────────── */}
       {isHumanTurn && (
         <div className="glass px-4 py-2 text-center animate-float-in">
-          <p className="text-yellow-300 font-semibold text-sm">あなたのターン</p>
+          <p className="text-[#5c4733] font-semibold text-sm">あなたのターン</p>
           {hasHandCards ? (
-            <p className="text-white/60 text-xs mt-0.5">
+            <p className="text-[#5c4733] text-xs mt-0.5">
               円のカードをめくるか、手札のカードを出してください。
             </p>
           ) : (
-            <p className="text-white/60 text-xs mt-0.5">
+            <p className="text-[#5c4733] text-xs mt-0.5">
               円の中の裏向きカードをタップしてください。
             </p>
           )}
@@ -147,11 +147,11 @@ export default function GameBoard({
 
       {/* ── Penalty notice ───────────────────────────────────────────── */}
       {state.lastPenaltyPlayerIndex !== undefined && (
-        <div className="glass px-4 py-2 text-center border-red-500/30 bg-red-900/20 animate-float-in">
-          <p className="text-red-300 font-bold text-sm">
+        <div className="glass px-4 py-2 text-center border-[#4a3524] bg-[#f7cdb7] animate-float-in">
+          <p className="text-[#5c4733] font-bold text-sm">
             {state.players[state.lastPenaltyPlayerIndex].name} がペナルティ!
           </p>
-          <p className="text-white/50 text-xs mt-0.5">
+          <p className="text-[#5c4733] text-xs mt-0.5">
             同じスートが一致 — 台札のカードがすべて手札に。
           </p>
         </div>

@@ -29,7 +29,7 @@ function FlipCard({ card }: { card: Card }) {
         width: '2.5rem',
         height: '3.5rem',
         transform: 'scale(1.22) translateY(-4px)',
-        filter: 'drop-shadow(0 0 8px rgba(250,204,21,0.9))',
+        filter: 'drop-shadow(3px 3px 0 #4a3524)',
       }}
     >
       {/* Perspective parent */}
@@ -142,7 +142,7 @@ export default function CircleBoard({
             ) : (
               /* Empty slot – pointer-events-none so it never blocks card taps */
               <div
-                className="w-10 h-14 rounded-lg border border-dashed border-white/20 bg-black/10 pointer-events-none"
+                className="w-10 h-14 rounded-lg border-2 border-dashed border-[#4a3524] bg-[#fffaf0] pointer-events-none"
                 aria-label={`Empty slot ${idx}`}
               />
             )}
@@ -151,7 +151,7 @@ export default function CircleBoard({
       })}
 
       {/* Remaining card count badge */}
-      <div className="absolute bottom-1 right-2 text-white/50 text-xs">
+      <div className="absolute bottom-1 right-2 text-[#5c4733] text-xs">
         残り {availableIndices.size} / {total} 枚
       </div>
     </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Icon } from '@/components/Icon';
 import type {
   GameSettings,
   PlayerSetupConfig,
@@ -88,22 +89,22 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-1">
+          <h1 className="text-4xl font-bold text-[#4a3524] mb-1">
             Buta no Shippo
           </h1>
-          <p className="text-white/60">豚のしっぽ · Pig&apos;s Tail Card Game</p>
+          <p className="text-[#5c4733]">豚のしっぽ · Pig&apos;s Tail Card Game</p>
         </div>
 
         <div className="glass p-6 space-y-6">
           {/* ── Game Settings ──────────────────────────────────────── */}
           <section>
-            <h2 className="text-white/80 font-semibold text-sm uppercase tracking-wider mb-3">
+            <h2 className="text-[#4a3524] font-semibold text-sm uppercase tracking-wider mb-3">
               Game Settings
             </h2>
 
             {/* Rounds */}
             <div className="mb-4">
-              <label className="block text-white/60 text-sm mb-2">
+              <label className="block text-[#5c4733] text-sm mb-2">
                 Number of Rounds
               </label>
               <div className="flex gap-2">
@@ -114,8 +115,8 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     onClick={() => setSettings((s) => ({ ...s, rounds: r }))}
                     className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${
                       settings.rounds === r
-                        ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                        : 'bg-white/10 text-white/70 hover:bg-white/20'
+                        ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                        : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]'
                     }`}
                   >
                     {r}
@@ -125,12 +126,12 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
             </div>
 
             {/* Same number penalty */}
-            <div className="flex items-center justify-between bg-white/5 rounded-xl px-4 py-3">
+            <div className="flex items-center justify-between bg-[#fffaf0] rounded-xl px-4 py-3">
               <div>
-                <p className="text-white/80 text-sm font-medium">
+                <p className="text-[#4a3524] text-sm font-medium">
                   Same Number Penalty
                 </p>
-                <p className="text-white/40 text-xs mt-0.5">
+                <p className="text-[#5c4733] text-xs mt-0.5">
                   Same number also triggers penalty (harder)
                 </p>
               </div>
@@ -144,12 +145,12 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                 }
                 className={`relative w-12 h-6 rounded-full transition-colors ${
                   settings.penaltyOnSameNumber
-                    ? 'bg-yellow-500'
-                    : 'bg-white/20'
+                    ? 'bg-[#d8a01a]'
+                    : 'bg-[#fdeec9]'
                 }`}
               >
                 <span
-                  className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+                  className={`absolute top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform ${
                     settings.penaltyOnSameNumber
                       ? 'translate-x-7'
                       : 'translate-x-1'
@@ -162,14 +163,14 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
           {/* ── Players ─────────────────────────────────────────────── */}
           <section>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-white/80 font-semibold text-sm uppercase tracking-wider">
+              <h2 className="text-[#4a3524] font-semibold text-sm uppercase tracking-wider">
                 Players ({players.length}/6)
               </h2>
               {players.length < 6 && (
                 <button
                   type="button"
                   onClick={addPlayer}
-                  className="text-yellow-400 hover:text-yellow-300 text-sm font-medium transition-colors"
+                  className="text-[#5c4733] hover:text-[#5c4733] text-sm font-medium transition-colors"
                 >
                   + Add Player
                 </button>
@@ -180,7 +181,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
               {players.map((player, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2"
+                  className="flex items-center gap-2 bg-[#fffaf0] rounded-xl px-3 py-2"
                 >
                   {/* Type toggle */}
                   <button
@@ -188,12 +189,15 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     onClick={() => togglePlayerType(idx)}
                     className={`text-xs px-2 py-1 rounded-lg font-medium transition-all whitespace-nowrap ${
                       player.type === 'human'
-                        ? 'bg-blue-500/30 text-blue-300 border border-blue-500/30'
-                        : 'bg-orange-500/30 text-orange-300 border border-orange-500/30'
+                        ? 'bg-[#fffaf0] text-[#3069ac] border-2 border-[#4a3524]'
+                        : 'bg-[#eec39f] text-[#5c4733] border-2 border-[#4a3524]'
                     }`}
                     title="Click to toggle human/CPU"
                   >
-                    {player.type === 'human' ? '👤 Human' : '🤖 CPU'}
+                    <span className="inline-flex items-center gap-1">
+                      <Icon name={player.type === 'human' ? 'user' : 'cpu'} size={13} />
+                      {player.type === 'human' ? 'Human' : 'CPU'}
+                    </span>
                   </button>
 
                   {/* Name input */}
@@ -201,7 +205,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     type="text"
                     value={player.name}
                     onChange={(e) => updatePlayer(idx, 'name', e.target.value)}
-                    className="flex-1 bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-1.5 text-sm border border-white/10 focus:border-yellow-400/50 focus:outline-none"
+                    className="flex-1 bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-1.5 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
                     maxLength={20}
                     placeholder="Player name"
                   />
@@ -213,11 +217,11 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                       onChange={(e) =>
                         updatePlayer(
                           idx,
-                          'cpuDifficulty',
+ 'cpuDifficulty',
                           e.target.value as CpuDifficulty,
                         )
                       }
-                      className="bg-white/10 text-white/80 rounded-lg px-2 py-1.5 text-xs border border-white/10 focus:outline-none"
+                      className="bg-[#fffaf0] text-[#4a3524] rounded-lg px-2 py-1.5 text-xs border-2 border-[#4a3524] focus:outline-none"
                     >
                       {(
                         Object.entries(DIFFICULTY_LABELS) as [
@@ -225,7 +229,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                           string,
                         ][]
                       ).map(([val, label]) => (
-                        <option key={val} value={val} className="bg-stone-800">
+                        <option key={val} value={val} className="bg-[#fff3d6]">
                           {label}
                         </option>
                       ))}
@@ -237,7 +241,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     <button
                       type="button"
                       onClick={() => removePlayer(idx)}
-                      className="text-white/30 hover:text-red-400 text-lg leading-none transition-colors"
+                      className="text-[#5c4733] hover:text-[#5c4733] text-lg leading-none transition-colors"
                       title="Remove player"
                     >
                       ×
@@ -248,7 +252,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
             </div>
 
             {humanCount === 0 && (
-              <p className="text-yellow-400/80 text-xs mt-2 text-center">
+              <p className="text-[#5c4733] text-xs mt-2 text-center">
                 Add at least one human player to participate!
               </p>
             )}
@@ -266,11 +270,11 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
         </div>
 
         {/* Rules summary */}
-        <div className="mt-6 glass p-4 text-white/50 text-xs space-y-1">
-          <p className="font-semibold text-white/70 mb-2">かんたんルール</p>
+        <div className="mt-6 glass p-4 text-[#5c4733] text-xs space-y-1">
+          <p className="font-semibold text-[#4a3524] mb-2">かんたんルール</p>
           <p>• 52枚のカードを裏向きの円形に並べます（これが「ぶたのしっぽ」）</p>
           <p>• 自分の番になったら、円から1枚めくって中央に重ねます</p>
-          <p>• 台札と<strong className="text-white/70">マーク</strong>が同じならペナルティ。山をすべて引き取ります</p>
+          <p>• 台札と<strong className="text-[#4a3524]">マーク</strong>が同じならペナルティ。山をすべて引き取ります</p>
           <p>• 手札の中身が分かっているカードを代わりに出すこともできます</p>
           <p>• 最後に手札がいちばん少ない人の勝ちです</p>
         </div>

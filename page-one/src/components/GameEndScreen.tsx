@@ -19,23 +19,23 @@ export default function GameEndScreen({
   const isWinnerHuman = winner.type === 'human';
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-[#4a3524]/55 flex items-center justify-center z-50 p-4">
       <div className="glass max-w-lg w-full p-8 text-center animate-bounce-in">
-        <h2 className="text-3xl font-bold text-yellow-300 mb-2">
+        <h2 className="text-3xl font-bold text-[#5c4733] mb-2">
           {isWinnerHuman ? 'あなたの勝ち！' : `${winner.name} の勝ち！`}
         </h2>
-        <p className="text-white/60 mb-2">
+        <p className="text-[#5c4733] mb-2">
           {isWinnerHuman
             ? 'おめでとうございます！'
             : `${winner.name} がゲームを制しました！`}
         </p>
-        <p className="text-white/40 text-sm mb-8">
+        <p className="text-[#5c4733] text-sm mb-8">
           {state.totalRounds} ラウンド終了
         </p>
 
         {/* Final standings */}
-        <div className="bg-black/40 rounded-xl p-4 mb-8">
-          <h3 className="text-white/60 text-xs uppercase tracking-wide mb-4">
+        <div className="bg-[#fdeec9] rounded-xl p-4 mb-8">
+          <h3 className="text-[#5c4733] text-xs uppercase tracking-wide mb-4">
             最終順位
           </h3>
           <div className="space-y-2">
@@ -46,10 +46,10 @@ export default function GameEndScreen({
                   key={player.id}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
                     rank === 0
-                      ? 'bg-yellow-500/25 border border-yellow-400/40 scale-[1.02]'
+                      ? 'bg-[#ffd277] border-2 border-[#4a3524] scale-[1.02]'
                       : rank === 1
-                      ? 'bg-white/10'
-                      : 'bg-white/5'
+                      ? 'bg-[#fffaf0]'
+                      : 'bg-[#fffaf0]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -57,12 +57,12 @@ export default function GameEndScreen({
                     <div className="text-left">
                       <p
                         className={`font-semibold ${
-                          rank === 0 ? 'text-yellow-300' : 'text-white/80'
+                          rank === 0 ? 'text-[#5c4733]' : 'text-[#4a3524]'
                         }`}
                       >
                         {player.name}
                       </p>
-                      <p className="text-white/40 text-xs">
+                      <p className="text-[#5c4733] text-xs">
                         {player.type === 'cpu' ? 'CPU' : '人間'}
                       </p>
                     </div>
@@ -71,15 +71,15 @@ export default function GameEndScreen({
                     <p
                       className={`font-bold text-lg ${
                         rank === 0
-                          ? 'text-yellow-300'
+                          ? 'text-[#5c4733]'
                           : player.score >= 0
-                          ? 'text-green-400'
-                          : 'text-red-400'
+                          ? 'text-[#5c4733]'
+                          : 'text-[#5c4733]'
                       }`}
                     >
                       {player.score > 0 ? '+' : ''}{player.score}
                     </p>
-                    <p className="text-white/40 text-xs">累計スコア</p>
+                    <p className="text-[#5c4733] text-xs">累計スコア</p>
                   </div>
                 </div>
               );

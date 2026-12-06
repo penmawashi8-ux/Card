@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Icon } from '@/components/Icon';
 import Link from 'next/link';
 import type { GameSettings } from '@/types/game';
 
@@ -42,21 +43,21 @@ export function RoomLobby({
 
   if (!isSupabaseEnabled) {
     return (
-      <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 max-w-md mx-auto text-center">
-        <div className="text-4xl mb-3">⚠️</div>
-        <h3 className="text-white font-bold text-lg mb-2">
+      <div className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl p-6 max-w-md mx-auto text-center">
+        <Icon name="warn" size={40} className="mx-auto mb-3" />
+        <h3 className="text-[#4a3524] font-bold text-lg mb-2">
           オンラインプレイには設定が必要です
         </h3>
-        <p className="text-white/60 text-sm mb-4">
+        <p className="text-[#5c4733] text-sm mb-4">
           Vercel の環境変数に Firebase の設定を追加してください。
         </p>
-        <div className="bg-black/30 rounded-xl p-4 text-left text-xs text-white/50 space-y-2">
-          <p className="text-white/70 font-semibold text-sm mb-2">設定手順:</p>
-          <p>1. <a href="https://console.firebase.google.com" target="_blank" rel="noreferrer" className="text-blue-400 underline">console.firebase.google.com</a> でプロジェクト作成</p>
-          <p>2. <strong className="text-white/70">Database → Realtime Database</strong> を作成（テストモード）</p>
+        <div className="bg-[#fdeec9] rounded-xl p-4 text-left text-xs text-[#5c4733] space-y-2">
+          <p className="text-[#4a3524] font-semibold text-sm mb-2">設定手順:</p>
+          <p>1. <a href="https://console.firebase.google.com" target="_blank" rel="noreferrer" className="text-[#3069ac] underline">console.firebase.google.com</a> でプロジェクト作成</p>
+          <p>2. <strong className="text-[#4a3524]">Database → Realtime Database</strong> を作成（テストモード）</p>
           <p>3. プロジェクト設定 → マイアプリ → Config をコピー</p>
-          <p>4. Vercel の <strong className="text-white/70">Environment Variables</strong> に追加:</p>
-          <div className="bg-black/40 rounded p-2 mt-1 text-green-400 font-mono text-xs break-all">
+          <p>4. Vercel の <strong className="text-[#4a3524]">Environment Variables</strong> に追加:</p>
+          <div className="bg-[#fdeec9] rounded p-2 mt-1 text-[#5c4733] font-mono text-xs break-all">
             <p>NEXT_PUBLIC_FIREBASE_API_KEY</p>
             <p>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</p>
             <p>NEXT_PUBLIC_FIREBASE_DATABASE_URL</p>
@@ -70,19 +71,19 @@ export function RoomLobby({
   }
 
   return (
-    <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 max-w-md mx-auto">
+    <div className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl p-5 max-w-md mx-auto">
       {/* Tabs */}
-      <div className="flex gap-1 bg-black/30 rounded-xl p-1 mb-5">
+      <div className="flex gap-1 bg-[#fdeec9] rounded-xl p-1 mb-5">
         {(['create', 'join'] as const).map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setActiveTab(tab)}
             className={[
-              'flex-1 py-2 rounded-lg text-sm font-medium transition-all',
+ 'flex-1 py-2 rounded-lg text-sm font-medium transition-all',
               activeTab === tab
-                ? 'bg-white/20 text-white shadow'
-                : 'text-white/50 hover:text-white/70',
+                ? 'bg-[#fdeec9] text-[#4a3524] shadow'
+                : 'text-[#5c4733] hover:text-[#4a3524]',
             ].join(' ')}
           >
             {tab === 'create' ? 'ルームを作る' : 'ルームに入る'}
@@ -94,22 +95,22 @@ export function RoomLobby({
       {activeTab === 'create' && (
         <div className="space-y-4">
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">あなたの名前</label>
+            <label className="block text-[#5c4733] text-xs mb-1.5">あなたの名前</label>
             <input
               type="text"
               value={createName}
               onChange={(e) => setCreateName(e.target.value)}
               maxLength={16}
               placeholder="名前を入力..."
-              className="w-full bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+              className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
             />
           </div>
 
           {/* Max players */}
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">
+            <label className="block text-[#5c4733] text-xs mb-1.5">
               プレイヤー数（{maxPlayers}人）
-              <span className="text-white/40 ml-1">— 足りない枠はCPUが埋めます</span>
+              <span className="text-[#5c4733] ml-1">— 足りない枠はCPUが埋めます</span>
             </label>
             <div className="flex gap-2">
               {[3, 4, 5, 6].map((n) => (
@@ -118,10 +119,10 @@ export function RoomLobby({
                   type="button"
                   onClick={() => setMaxPlayers(n)}
                   className={[
-                    'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
+ 'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
                     maxPlayers === n
-                      ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                      : 'bg-white/10 text-white/70 hover:bg-white/20',
+                      ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                      : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]',
                   ].join(' ')}
                 >
                   {n}人
@@ -132,7 +133,7 @@ export function RoomLobby({
 
           {/* Rounds */}
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">ラウンド数</label>
+            <label className="block text-[#5c4733] text-xs mb-1.5">ラウンド数</label>
             <div className="flex gap-2">
               {([1, 3, 5, 10] as const).map((r) => (
                 <button
@@ -140,10 +141,10 @@ export function RoomLobby({
                   type="button"
                   onClick={() => setCreateSettings((s) => ({ ...s, rounds: r }))}
                   className={[
-                    'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
+ 'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
                     createSettings.rounds === r
-                      ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                      : 'bg-white/10 text-white/70 hover:bg-white/20',
+                      ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                      : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]',
                   ].join(' ')}
                 >
                   {r}回
@@ -153,10 +154,10 @@ export function RoomLobby({
           </div>
 
           {/* Penalty on same number */}
-          <div className="flex items-center justify-between bg-white/5 rounded-xl px-3 py-2.5">
+          <div className="flex items-center justify-between bg-[#fffaf0] rounded-xl px-3 py-2.5">
             <div>
-              <p className="text-white/80 text-sm">同じ数字もペナルティ</p>
-              <p className="text-white/40 text-xs">難しいモード</p>
+              <p className="text-[#4a3524] text-sm">同じ数字もペナルティ</p>
+              <p className="text-[#5c4733] text-xs">難しいモード</p>
             </div>
             <button
               type="button"
@@ -169,13 +170,13 @@ export function RoomLobby({
               role="switch"
               aria-checked={createSettings.penaltyOnSameNumber}
               className={[
-                'relative w-11 h-6 rounded-full transition-colors shrink-0',
-                createSettings.penaltyOnSameNumber ? 'bg-yellow-500' : 'bg-white/20',
+ 'relative w-11 h-6 rounded-full transition-colors shrink-0',
+                createSettings.penaltyOnSameNumber ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]',
               ].join(' ')}
             >
               <span
                 className={[
-                  'absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform',
+ 'absolute top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform',
                   createSettings.penaltyOnSameNumber ? 'translate-x-6' : 'translate-x-1',
                 ].join(' ')}
               />
@@ -184,9 +185,9 @@ export function RoomLobby({
 
           {/* Password */}
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">
+            <label className="block text-[#5c4733] text-xs mb-1.5">
               パスワード
-              <span className="text-white/40 ml-1">— 空白で公開ルーム</span>
+              <span className="text-[#5c4733] ml-1">— 空白で公開ルーム</span>
             </label>
             <input
               type="text"
@@ -194,7 +195,7 @@ export function RoomLobby({
               onChange={(e) => setPassword(e.target.value)}
               maxLength={20}
               placeholder="設定しない場合は空白のまま"
-              className="w-full bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+              className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
             />
           </div>
 
@@ -208,7 +209,7 @@ export function RoomLobby({
                 password.trim() || undefined,
               )
             }
-            className="w-full py-3 bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold rounded-xl transition-all"
+            className="w-full py-3 bg-[#2f8c43] hover:bg-[#246b33] active:scale-95 text-[#fffaf0] font-bold rounded-xl transition-all"
           >
             ルームを作成する
           </button>
@@ -221,39 +222,39 @@ export function RoomLobby({
           {/* Primary: room list */}
           <Link
             href="/online/rooms"
-            className="flex items-center justify-between w-full px-4 py-4 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold rounded-xl transition-all"
+            className="flex items-center justify-between w-full px-4 py-4 bg-[#3069ac] hover:bg-[#245685] active:scale-95 text-white font-bold rounded-xl border-2 border-[#4a3524] transition-all"
           >
             <span>募集中のルーム一覧を見る</span>
             <span className="text-xl">→</span>
           </Link>
 
-          <div className="flex items-center gap-3 text-white/30 text-xs">
-            <div className="flex-1 h-px bg-white/10" />
+          <div className="flex items-center gap-3 text-[#5c4733] text-xs">
+            <div className="flex-1 h-px bg-[#fffaf0]" />
             コードで直接入る
-            <div className="flex-1 h-px bg-white/10" />
+            <div className="flex-1 h-px bg-[#fffaf0]" />
           </div>
 
           {/* Fallback: join by code */}
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">ルームコード</label>
+            <label className="block text-[#5c4733] text-xs mb-1.5">ルームコード</label>
             <input
               type="text"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase().slice(0, 6))}
               placeholder="例: ABC123"
-              className="w-full bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none font-mono tracking-widest text-center text-lg"
+              className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none font-mono tracking-widest text-center text-lg"
             />
           </div>
 
           <div>
-            <label className="block text-white/60 text-xs mb-1.5">あなたの名前</label>
+            <label className="block text-[#5c4733] text-xs mb-1.5">あなたの名前</label>
             <input
               type="text"
               value={joinName}
               onChange={(e) => setJoinName(e.target.value)}
               maxLength={16}
               placeholder="名前を入力..."
-              className="w-full bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-2 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+              className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
             />
           </div>
 
@@ -264,7 +265,7 @@ export function RoomLobby({
               onJoinRoom(joinCode, joinName.trim() || generateRandomName())
             }
             disabled={joinCode.length < 4}
-            className="w-full py-3 bg-white/15 hover:bg-white/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all"
+            className="w-full py-3 bg-[#fdeec9] hover:bg-[#fdeec9] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#4a3524] font-bold rounded-xl transition-all"
           >
             コードで参加する
           </button>

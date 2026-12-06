@@ -61,24 +61,24 @@ export default function OnlinePage() {
       <div className="w-full max-w-md">
         <Link
           href="/"
-          className="inline-flex items-center gap-1 text-white/60 hover:text-white text-sm mb-6 transition-colors"
+          className="inline-flex items-center gap-1 text-[#5c4733] hover:text-[#4a3524] text-sm mb-6 transition-colors"
         >
           ← ホームへ戻る
         </Link>
 
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-white mb-1">オンライン対戦</h1>
-          <p className="text-green-300 text-sm">ルームコードを共有して友達と遊ぼう</p>
+          <h1 className="text-2xl font-bold text-[#4a3524] mb-1">オンライン対戦</h1>
+          <p className="text-[#5c4733] text-sm">ルームコードを共有して友達と遊ぼう</p>
         </div>
 
         {errorMsg && (
-          <div className="mb-4 bg-red-900/60 border border-red-500/40 rounded-xl px-4 py-3 text-red-300 text-sm text-center whitespace-pre-wrap break-all">
+          <div className="mb-4 bg-[#e68078] border-2 border-[#4a3524] rounded-xl px-4 py-3 text-[#5c4733] text-sm text-center whitespace-pre-wrap break-all">
             {errorMsg}
           </div>
         )}
 
         {loading && (
-          <div className="mb-4 bg-black/40 rounded-xl px-4 py-3 text-white/60 text-sm text-center animate-pulse">
+          <div className="mb-4 bg-[#fdeec9] rounded-xl px-4 py-3 text-[#5c4733] text-sm text-center animate-pulse">
             処理中…
           </div>
         )}

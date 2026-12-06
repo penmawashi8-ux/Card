@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Icon } from '@/components/Icon';
 import type {
   GameSettings,
   PlayerSetupConfig,
@@ -89,15 +90,15 @@ export function GameSetup({ onStart }: GameSetupProps) {
     <div className="w-full max-w-lg mx-auto">
       {/* Title */}
       <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold text-white mb-1">ぶたのしっぽ 設定</h2>
-        <p className="text-green-300 text-sm">3〜6人でプレイできます</p>
+        <h2 className="text-2xl font-bold text-[#4a3524] mb-1">ぶたのしっぽ 設定</h2>
+        <p className="text-[#5c4733] text-sm">3〜6人でプレイできます</p>
       </div>
 
-      <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-5">
+      <div className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl p-5 space-y-5">
 
         {/* ── Player count ──────────────────────────────────────────── */}
         <section>
-          <h3 className="text-white/70 text-xs font-semibold uppercase tracking-wider mb-2">
+          <h3 className="text-[#4a3524] text-xs font-semibold uppercase tracking-wider mb-2">
             プレイヤー人数
           </h3>
           <div className="flex gap-2">
@@ -107,10 +108,10 @@ export function GameSetup({ onStart }: GameSetupProps) {
                 type="button"
                 onClick={() => handleTotalPlayersChange(n)}
                 className={[
-                  'flex-1 py-2.5 rounded-xl font-bold text-sm transition-all',
+ 'flex-1 py-2.5 rounded-xl font-bold text-sm transition-all',
                   totalPlayers === n
-                    ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                    : 'bg-white/10 text-white/70 hover:bg-white/20',
+                    ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                    : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]',
                 ].join(' ')}
               >
                 {n}人
@@ -121,17 +122,17 @@ export function GameSetup({ onStart }: GameSetupProps) {
 
         {/* ── Player configs ────────────────────────────────────────── */}
         <section>
-          <h3 className="text-white/70 text-xs font-semibold uppercase tracking-wider mb-2">
+          <h3 className="text-[#4a3524] text-xs font-semibold uppercase tracking-wider mb-2">
             プレイヤー設定
           </h3>
           <div className="space-y-2">
             {playerConfigs.map((player, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2"
+                className="flex items-center gap-2 bg-[#fffaf0] border-2 border-[#4a3524] rounded-xl px-3 py-2"
               >
                 {/* Slot number */}
-                <span className="text-white/40 text-xs w-5 shrink-0 text-center font-mono">
+                <span className="text-[#5c4733] text-xs w-5 shrink-0 text-center font-mono">
                   {idx + 1}
                 </span>
 
@@ -142,15 +143,18 @@ export function GameSetup({ onStart }: GameSetupProps) {
                   disabled={idx === 0}
                   title={idx === 0 ? 'あなたは人間です' : 'クリックして切り替え'}
                   className={[
-                    'text-xs px-2 py-1 rounded-lg font-medium transition-all whitespace-nowrap shrink-0',
+ 'text-xs px-2 py-1 rounded-lg font-medium transition-all whitespace-nowrap shrink-0',
                     idx === 0
-                      ? 'bg-blue-500/30 text-blue-300 border border-blue-500/30 cursor-default'
+                      ? 'bg-[#fffaf0] text-[#3069ac] border-2 border-[#4a3524] cursor-default'
                       : player.type === 'human'
-                      ? 'bg-blue-500/30 text-blue-300 border border-blue-500/30 hover:bg-blue-500/50'
-                      : 'bg-orange-500/30 text-orange-300 border border-orange-500/30 hover:bg-orange-500/50',
+                      ? 'bg-[#fffaf0] text-[#3069ac] border-2 border-[#4a3524] hover:bg-[#98aec1]'
+                      : 'bg-[#eec39f] text-[#5c4733] border-2 border-[#4a3524] hover:bg-[#e2a27b]',
                   ].join(' ')}
                 >
-                  {player.type === 'human' ? '👤 人間' : '🤖 CPU'}
+                  <span className="inline-flex items-center gap-1">
+                      <Icon name={player.type === 'human' ? 'user' : 'cpu'} size={13} />
+                      {player.type === 'human' ? '人間' : 'CPU'}
+                    </span>
                 </button>
 
                 {/* Name input */}
@@ -160,7 +164,7 @@ export function GameSetup({ onStart }: GameSetupProps) {
                   onChange={(e) => updatePlayer(idx, { name: e.target.value })}
                   maxLength={16}
                   placeholder="名前"
-                  className="flex-1 min-w-0 bg-white/10 text-white placeholder-white/30 rounded-lg px-2 py-1.5 text-sm border border-white/10 focus:border-yellow-400/60 focus:outline-none"
+                  className="flex-1 min-w-0 bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-2 py-1.5 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
                 />
 
                 {/* CPU difficulty */}
@@ -172,11 +176,11 @@ export function GameSetup({ onStart }: GameSetupProps) {
                         cpuDifficulty: e.target.value as CpuDifficulty,
                       })
                     }
-                    className="bg-white/10 text-white/80 rounded-lg px-2 py-1.5 text-xs border border-white/10 focus:outline-none shrink-0"
+                    className="bg-[#fffaf0] text-[#4a3524] rounded-lg px-2 py-1.5 text-xs border-2 border-[#4a3524] focus:outline-none shrink-0"
                   >
                     {(Object.entries(DIFFICULTY_LABELS) as [CpuDifficulty, string][]).map(
                       ([val, label]) => (
-                        <option key={val} value={val} className="bg-stone-800">
+                        <option key={val} value={val} className="bg-[#fff3d6]">
                           {label}
                         </option>
                       ),
@@ -190,13 +194,13 @@ export function GameSetup({ onStart }: GameSetupProps) {
 
         {/* ── Game settings ─────────────────────────────────────────── */}
         <section>
-          <h3 className="text-white/70 text-xs font-semibold uppercase tracking-wider mb-2">
+          <h3 className="text-[#4a3524] text-xs font-semibold uppercase tracking-wider mb-2">
             ゲーム設定
           </h3>
 
           {/* Rounds */}
           <div className="mb-3">
-            <label className="block text-white/60 text-xs mb-2">ラウンド数</label>
+            <label className="block text-[#5c4733] text-xs mb-2">ラウンド数</label>
             <div className="flex gap-2">
               {([1, 3, 5, 10] as const).map((r) => (
                 <button
@@ -204,10 +208,10 @@ export function GameSetup({ onStart }: GameSetupProps) {
                   type="button"
                   onClick={() => setSettings((s) => ({ ...s, rounds: r }))}
                   className={[
-                    'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
+ 'flex-1 py-2 rounded-lg font-bold text-sm transition-all',
                     settings.rounds === r
-                      ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                      : 'bg-white/10 text-white/70 hover:bg-white/20',
+                      ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                      : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]',
                   ].join(' ')}
                 >
                   {r}回
@@ -217,10 +221,10 @@ export function GameSetup({ onStart }: GameSetupProps) {
           </div>
 
           {/* Penalty on same number */}
-          <div className="flex items-center justify-between bg-white/5 rounded-xl px-4 py-3">
+          <div className="flex items-center justify-between bg-[#fffaf0] rounded-xl px-4 py-3">
             <div>
-              <p className="text-white/80 text-sm font-medium">同じ数字もペナルティ</p>
-              <p className="text-white/40 text-xs mt-0.5">スートに加え、数字が同じでもペナルティ（難しい）</p>
+              <p className="text-[#4a3524] text-sm font-medium">同じ数字もペナルティ</p>
+              <p className="text-[#5c4733] text-xs mt-0.5">スートに加え、数字が同じでもペナルティ（難しい）</p>
             </div>
             <button
               type="button"
@@ -231,15 +235,15 @@ export function GameSetup({ onStart }: GameSetupProps) {
                 }))
               }
               className={[
-                'relative w-11 h-6 rounded-full transition-colors shrink-0',
-                settings.penaltyOnSameNumber ? 'bg-yellow-500' : 'bg-white/20',
+ 'relative w-11 h-6 rounded-full transition-colors shrink-0',
+                settings.penaltyOnSameNumber ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]',
               ].join(' ')}
               aria-checked={settings.penaltyOnSameNumber}
               role="switch"
             >
               <span
                 className={[
-                  'absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform',
+ 'absolute top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform',
                   settings.penaltyOnSameNumber ? 'translate-x-6' : 'translate-x-1',
                 ].join(' ')}
               />
@@ -252,7 +256,7 @@ export function GameSetup({ onStart }: GameSetupProps) {
           type="button"
           onClick={handleStart}
           disabled={playerConfigs.some((p) => !p.name.trim())}
-          className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-stone-900 font-bold text-lg rounded-xl transition-all shadow-lg shadow-yellow-500/30"
+          className="w-full py-3.5 bg-[#ffd277] hover:bg-[#ffdf9c] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#4a3524] font-bold text-lg rounded-xl transition-all shadow-lg "
         >
           ゲーム開始
         </button>

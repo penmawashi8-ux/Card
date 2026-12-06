@@ -34,11 +34,11 @@ export default function CardBack({
       onClick={onClick}
       disabled={disabled || !onClick}
       className={[
-        'relative rounded-lg select-none transition-all duration-150',
-        'border-2 shadow-md overflow-hidden',
+ 'relative rounded-lg select-none transition-all duration-150',
+ 'border-2 shadow-md overflow-hidden',
         highlighted
-          ? 'border-yellow-400 shadow-yellow-400/50 shadow-lg ring-2 ring-yellow-400'
-          : 'border-blue-900/80',
+          ? 'border-[#4a3524] ring-2 ring-[#d8a01a]'
+          : 'border-[#4a3524]',
         onClick && !disabled
           ? 'cursor-pointer hover:-translate-y-1 hover:shadow-lg active:scale-95'
           : 'cursor-default',
@@ -50,16 +50,16 @@ export default function CardBack({
         .join(' ')}
       style={{
         background:
-          'repeating-linear-gradient(45deg, #1e3a8a 0px, #1e3a8a 8px, #1d4ed8 8px, #1d4ed8 16px)',
+ 'repeating-linear-gradient(45deg, #cf4b3c 0px, #cf4b3c 8px, #b43a2d 8px, #b43a2d 16px)',
       }}
     >
       {/* Inner border decoration */}
       <span
-        className="absolute inset-1 rounded border border-blue-400/30 pointer-events-none"
+        className="absolute inset-1 rounded border-2 border-[#4a3524] pointer-events-none"
         aria-hidden
       />
       {label && (
-        <span className="absolute inset-0 flex items-center justify-center text-white/70 text-xs font-bold">
+        <span className="absolute inset-0 flex items-center justify-center text-[#4a3524] text-xs font-bold">
           {label}
         </span>
       )}

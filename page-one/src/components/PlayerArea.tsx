@@ -48,31 +48,31 @@ export default function PlayerArea({
       className={`
         flex flex-col items-center gap-2 transition-all duration-200
         ${isCurrentPlayer ? 'scale-105' : ''}
-      `}
+ `}
     >
       {/* Player info badge */}
       <div
         className={`
           flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold
           ${isCurrentPlayer
-            ? 'bg-yellow-400 text-stone-900 shadow-lg shadow-yellow-400/40'
-            : 'glass text-white/80'}
-        `}
+            ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+            : 'glass text-[#4a3524]'}
+ `}
       >
         {isCurrentPlayer && (
-          <span className="w-2 h-2 rounded-full bg-stone-900 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-[#fff3d6] animate-pulse" />
         )}
         <span className="truncate max-w-[100px]">{player.name}</span>
         <span
           className={`
             text-xs px-1.5 py-0.5 rounded-full
-            ${isCurrentPlayer ? 'bg-stone-900/20' : 'bg-white/10'}
-          `}
+            ${isCurrentPlayer ? 'bg-[#fff3d6]' : 'bg-[#fffaf0]'}
+ `}
         >
           {player.hand.length}枚
         </span>
         {player.pageOneDeclared && (
-          <span className="text-xs bg-orange-500 text-white px-1 py-0.5 rounded font-bold">
+          <span className="text-xs bg-[#c55220] text-[#fffaf0] px-1 py-0.5 rounded font-bold">
             P1
           </span>
         )}
@@ -82,8 +82,8 @@ export default function PlayerArea({
       </div>
 
       {/* Score */}
-      <div className="text-xs text-white/50">
-        スコア: <span className={`font-bold ${player.score >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+      <div className="text-xs text-[#5c4733]">
+        スコア: <span className={`font-bold ${player.score >= 0 ? 'text-[#5c4733]' : 'text-[#5c4733]'}`}>
           {player.score > 0 ? '+' : ''}{player.score}
         </span>
       </div>
@@ -108,7 +108,7 @@ export default function PlayerArea({
             );
           })}
           {player.hand.length === 0 && (
-            <div className="text-white/30 text-sm py-2">手札なし</div>
+            <div className="text-[#5c4733] text-sm py-2">手札なし</div>
           )}
         </div>
       ) : (
@@ -121,12 +121,12 @@ export default function PlayerArea({
             />
           ))}
           {player.hand.length > 8 && (
-            <div className="text-white/50 text-xs self-center">
+            <div className="text-[#5c4733] text-xs self-center">
               +{player.hand.length - 8}
             </div>
           )}
           {player.hand.length === 0 && (
-            <div className="text-white/30 text-xs py-1">手札なし</div>
+            <div className="text-[#5c4733] text-xs py-1">手札なし</div>
           )}
         </div>
       )}

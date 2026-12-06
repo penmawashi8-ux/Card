@@ -16,7 +16,7 @@ export default function OgImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1e3a5f 0%, #0f2040 60%, #070f20 100%)',
+          background: '#e2d4b9',
           fontFamily: 'sans-serif',
           position: 'relative',
           overflow: 'hidden',
@@ -30,7 +30,7 @@ export default function OgImage() {
               position: 'absolute',
               fontSize: 180,
               opacity: 0.06,
-              color: i % 2 === 0 ? '#ffffff' : '#ff6666',
+              color: i % 2 === 0 ? '#4a3524' : '#c62f2f',
               top: i < 2 ? -20 : undefined,
               bottom: i >= 2 ? -20 : undefined,
               left: i === 0 || i === 2 ? 40 : undefined,
@@ -55,14 +55,14 @@ export default function OgImage() {
             style={{
               fontSize: 80,
               fontWeight: 900,
-              color: '#ffffff',
+              color: '#4a3524',
               letterSpacing: '-1px',
-              textShadow: '0 4px 24px rgba(0,0,0,0.5)',
+              textShadow: '0 4px 24px rgba(255, 243, 214, 0.5)',
             }}
           >
             ページワン
           </div>
-          <div style={{ fontSize: 28, color: '#93c5fd', letterSpacing: 2 }}>
+          <div style={{ fontSize: 28, color: '#5c4733', letterSpacing: 2 }}>
             Page One · トリックテイキングカードゲーム
           </div>
           <div
@@ -76,11 +76,11 @@ export default function OgImage() {
               <div
                 key={tag}
                 style={{
-                  background: 'rgba(255,255,255,0.12)',
-                  border: '1px solid rgba(255,255,255,0.2)',
+                  background: 'rgba(74,53,36,0.29)',
+                  border: '1px solid rgba(74,53,36,0.48)',
                   borderRadius: 999,
                   padding: '6px 20px',
-                  color: '#bfdbfe',
+                  color: '#614d3b',
                   fontSize: 22,
                 }}
               >
@@ -96,7 +96,7 @@ export default function OgImage() {
             position: 'absolute',
             bottom: 32,
             fontSize: 20,
-            color: 'rgba(255,255,255,0.35)',
+            color: '#5c4733',
             letterSpacing: 1,
           }}
         >

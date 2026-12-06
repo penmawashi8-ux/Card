@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Icon } from '@/components/Icon';
 import type { GameSettings, PlayerSetupConfig, PlayerType } from '@/types/game';
 
 interface SetupScreenProps {
@@ -34,18 +35,18 @@ function Toggle({ value, onChange, label, description }: {
   description?: string;
 }) {
   return (
-    <div className="flex items-center justify-between bg-white/5 rounded-xl px-4 py-3">
+    <div className="flex items-center justify-between bg-[#fffaf0] rounded-xl px-4 py-3">
       <div>
-        <p className="text-white/80 text-sm font-medium">{label}</p>
-        {description && <p className="text-white/40 text-xs mt-0.5">{description}</p>}
+        <p className="text-[#4a3524] text-sm font-medium">{label}</p>
+        {description && <p className="text-[#5c4733] text-xs mt-0.5">{description}</p>}
       </div>
       <button
         type="button"
         onClick={() => onChange(!value)}
-        className={`relative w-12 h-6 rounded-full transition-colors ${value ? 'bg-yellow-500' : 'bg-white/20'}`}
+        className={`relative w-12 h-6 rounded-full transition-colors ${value ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]'}`}
       >
         <span
-          className={`absolute left-0 top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+          className={`absolute left-0 top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform ${
             value ? 'translate-x-7' : 'translate-x-1'
           }`}
         />
@@ -82,20 +83,20 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-1">ページワン</h1>
-          <p className="text-white/60">Page One · トリックテイキングゲーム</p>
+          <h1 className="text-4xl font-bold text-[#4a3524] mb-1">ページワン</h1>
+          <p className="text-[#5c4733]">Page One · トリックテイキングゲーム</p>
         </div>
 
         <div className="glass p-6 space-y-6">
           {/* ── Game Settings ──────────────────────────────────────── */}
           <section>
-            <h2 className="text-white/80 font-semibold text-sm uppercase tracking-wider mb-3">
+            <h2 className="text-[#4a3524] font-semibold text-sm uppercase tracking-wider mb-3">
               ゲーム設定
             </h2>
 
             {/* Rounds */}
             <div className="mb-4">
-              <label className="block text-white/60 text-sm mb-2">ラウンド数</label>
+              <label className="block text-[#5c4733] text-sm mb-2">ラウンド数</label>
               <div className="flex gap-2">
                 {([3, 5, 7, 10] as const).map((r) => (
                   <button
@@ -104,8 +105,8 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     onClick={() => setSettings((s) => ({ ...s, rounds: r }))}
                     className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${
                       settings.rounds === r
-                        ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                        : 'bg-white/10 text-white/70 hover:bg-white/20'
+                        ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                        : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]'
                     }`}
                   >
                     {r}
@@ -116,7 +117,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
 
             {/* Player count */}
             <div className="mb-4">
-              <label className="block text-white/60 text-sm mb-2">プレイヤー数</label>
+              <label className="block text-[#5c4733] text-sm mb-2">プレイヤー数</label>
               <div className="flex gap-2">
                 {([3, 4] as const).map((n) => (
                   <button
@@ -125,8 +126,8 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     onClick={() => handlePlayerCountChange(n)}
                     className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${
                       settings.playerCount === n
-                        ? 'bg-yellow-500 text-stone-900 shadow-lg shadow-yellow-500/30'
-                        : 'bg-white/10 text-white/70 hover:bg-white/20'
+                        ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                        : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]'
                     }`}
                   >
                     {n}人
@@ -154,30 +155,33 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
 
           {/* ── Players ─────────────────────────────────────────────── */}
           <section>
-            <h2 className="text-white/80 font-semibold text-sm uppercase tracking-wider mb-3">
+            <h2 className="text-[#4a3524] font-semibold text-sm uppercase tracking-wider mb-3">
               プレイヤー設定
             </h2>
             <div className="space-y-2">
               {players.map((player, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2"
+                  className="flex items-center gap-2 bg-[#fffaf0] rounded-xl px-3 py-2"
                 >
                   <span
                     className={`text-xs px-2 py-1 rounded-lg font-medium whitespace-nowrap ${
                       player.type === 'human'
-                        ? 'bg-blue-500/30 text-blue-300 border border-blue-500/30'
-                        : 'bg-orange-500/30 text-orange-300 border border-orange-500/30'
+                        ? 'bg-[#fffaf0] text-[#3069ac] border-2 border-[#4a3524]'
+                        : 'bg-[#eec39f] text-[#5c4733] border-2 border-[#4a3524]'
                     }`}
                   >
-                    {player.type === 'human' ? '👤 人間' : '🤖 CPU'}
+                    <span className="inline-flex items-center gap-1">
+                      <Icon name={player.type === 'human' ? 'user' : 'cpu'} size={13} />
+                      {player.type === 'human' ? '人間' : 'CPU'}
+                    </span>
                   </span>
 
                   <input
                     type="text"
                     value={player.name}
                     onChange={(e) => updatePlayer(idx, 'name', e.target.value)}
-                    className="flex-1 bg-white/10 text-white placeholder-white/30 rounded-lg px-3 py-1.5 text-sm border border-white/10 focus:border-yellow-400/50 focus:outline-none"
+                    className="flex-1 bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-1.5 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
                     maxLength={20}
                     placeholder="名前"
                     disabled={player.type === 'cpu'}
@@ -198,8 +202,8 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
         </div>
 
         {/* Rules summary */}
-        <div className="mt-6 glass p-4 text-white/50 text-xs space-y-1">
-          <p className="font-semibold text-white/70 mb-2">ルール概要</p>
+        <div className="mt-6 glass p-4 text-[#5c4733] text-xs space-y-1">
+          <p className="font-semibold text-[#4a3524] mb-2">ルール概要</p>
           <p>• 53枚（52枚 + ジョーカー）を使用</p>
           <p>• 各プレイヤーに4枚配布、残りは山札</p>
           <p>• 親がリードカードを出しスートを決定</p>

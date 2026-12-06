@@ -9,32 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        felt: {
-          50:  '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16',
-          dark: '#0f4c2a',
-          DEFAULT: '#1a6b3c',
-          light: '#2d9e5f',
+        // ボドゲ広場の駄菓子屋レトロ。緑のラシャは使わない
+        paper: {
+          DEFAULT: '#fff3d6',
+          dot: '#f1ddae',
+          card: '#fffaf0',
+          tint: '#fdeec9',
         },
+        ink: {
+          DEFAULT: '#4a3524',
+          mid: '#5c4733',
+        },
+        pop: '#ffd277',
         card: {
-          red: '#dc2626',
-          black: '#1c1917',
-          bg: '#fffbeb',
-          border: '#d4a017',
+          red: '#c22f2a',
+          black: '#4a3524',
+          bg: '#fffaf0',
+          border: '#4a3524',
         },
       },
       backgroundImage: {
-        'felt-pattern': "radial-gradient(circle at 50% 50%, #1a6b3c 0%, #0f4c2a 100%)",
-        'card-back': "repeating-linear-gradient(45deg, #1e3a8a 0px, #1e3a8a 10px, #1d4ed8 10px, #1d4ed8 20px)",
+        'paper-dots': 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)',
+        'card-back': 'repeating-linear-gradient(45deg, #cf4b3c 0px, #cf4b3c 8px, #b43a2d 8px, #b43a2d 16px)',
       },
       keyframes: {
         'card-flip': {

@@ -16,7 +16,7 @@ export default function OgImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #1a5c2e 0%, #0d3d1e 60%, #071f10 100%)',
+          background: '#e4d6bb',
           fontFamily: 'sans-serif',
           position: 'relative',
           overflow: 'hidden',
@@ -30,7 +30,7 @@ export default function OgImage() {
               position: 'absolute',
               fontSize: 180,
               opacity: 0.06,
-              color: i % 2 === 0 ? '#ffffff' : '#ff6666',
+              color: i % 2 === 0 ? '#4a3524' : '#c62f2f',
               top: i < 2 ? -20 : undefined,
               bottom: i >= 2 ? -20 : undefined,
               left: i === 0 || i === 2 ? 40 : undefined,
@@ -50,19 +50,31 @@ export default function OgImage() {
             gap: 16,
           }}
         >
-          <div style={{ fontSize: 96, lineHeight: 1 }}>🐷</div>
+          {/* ぶたの顔。OG画像はサーバーで描くので、絵文字ではなく図形で置く。
+              端末まかせの絵文字だと、作られる画像の見た目が環境で変わる。 */}
+          <svg width="104" height="104" viewBox="0 0 24 24" fill="none"
+            stroke="#4a3524" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 4.8c4.5 0 7.8 3 7.8 6.9 0 4.3-3.5 7.3-7.8 7.3s-7.8-3-7.8-7.3c0-3.9 3.3-6.9 7.8-6.9Z" />
+            <path d="M6.9 6.2 4.4 3.8l-.2 3.8" />
+            <path d="M17.1 6.2l2.5-2.4.2 3.8" />
+            <ellipse cx="12" cy="13.4" rx="3.3" ry="2.4" />
+            <circle cx="10.9" cy="13.4" r="0.7" fill="#4a3524" stroke="none" />
+            <circle cx="13.1" cy="13.4" r="0.7" fill="#4a3524" stroke="none" />
+            <circle cx="8.9" cy="9.6" r="0.85" fill="#4a3524" stroke="none" />
+            <circle cx="15.1" cy="9.6" r="0.85" fill="#4a3524" stroke="none" />
+          </svg>
           <div
             style={{
               fontSize: 72,
               fontWeight: 900,
-              color: '#ffffff',
+              color: '#4a3524',
               letterSpacing: '-1px',
-              textShadow: '0 4px 24px rgba(0,0,0,0.5)',
+              textShadow: '0 4px 24px rgba(255, 243, 214, 0.5)',
             }}
           >
             ぶたのしっぽ
           </div>
-          <div style={{ fontSize: 28, color: '#86efac', letterSpacing: 2 }}>
+          <div style={{ fontSize: 28, color: '#5c4733', letterSpacing: 2 }}>
             Pig&apos;s Tail Card Game
           </div>
           <div
@@ -76,11 +88,11 @@ export default function OgImage() {
               <div
                 key={tag}
                 style={{
-                  background: 'rgba(255,255,255,0.12)',
-                  border: '1px solid rgba(255,255,255,0.2)',
+                  background: 'rgba(74,53,36,0.29)',
+                  border: '1px solid rgba(74,53,36,0.48)',
                   borderRadius: 999,
                   padding: '6px 20px',
-                  color: '#d1fae5',
+                  color: '#5c4836',
                   fontSize: 22,
                 }}
               >
@@ -96,7 +108,7 @@ export default function OgImage() {
             position: 'absolute',
             bottom: 32,
             fontSize: 20,
-            color: 'rgba(255,255,255,0.35)',
+            color: '#5c4733',
             letterSpacing: 1,
           }}
         >

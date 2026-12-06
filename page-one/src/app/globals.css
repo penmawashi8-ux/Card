@@ -2,67 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ボドゲ広場の共通の地。駄菓子屋の紙に、薄い水玉を刷る。
+   点の大きさと間隔はハブ（hub/src/index.css）と同じ 2.5px / 18px。
+   揃えないと、ハブから入ったときに地の模様が変わって別サイトに見える。
+   グラデーションではなく柄なので、拡大しても帯が出ない。 */
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 15, 76, 42;
-  --background-end-rgb: 10, 50, 28;
+  --paper: #fff3d6;
+  --dot: #f1ddae;
+  --card: #fffaf0;
+  --ink: #4a3524;
+  --ink-mid: #5c4733;
+  --pop: #ffd277;
+  color-scheme: light;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
-  );
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 2.5px, transparent 2.6px);
+  background-size: 18px 18px;
   min-height: 100vh;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
-/* ─── Card styles ──────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-head), var(--font-body), system-ui, sans-serif;
+}
 
+/* ─── 札 ──────────────────────────────────────────────────────────────────── */
+
+/* 影はぼかさず右下へずらす。紙に置いた札の影の出かた。 */
 .card-face {
-  @apply relative bg-amber-50 border-2 border-yellow-600 rounded-lg shadow-lg
+  @apply relative bg-[#fffaf0] border-2 border-[#4a3524] rounded-lg
          flex flex-col items-center justify-center select-none cursor-pointer
          transition-transform duration-150;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .card-face:hover {
-  @apply -translate-y-1 shadow-xl;
+  @apply -translate-y-1;
+  box-shadow: 3px 4px 0 var(--ink);
 }
 
 .card-face.red-suit {
-  @apply text-red-600;
+  @apply text-[#c22f2a];
 }
 
 .card-face.black-suit {
-  @apply text-stone-900;
+  @apply text-[#4a3524];
 }
 
+/* 裏は斜めの縞。色の切り替わりに幅を持たせていないので、
+   帯（グラデーション）ではなく柄として出る。 */
 .card-back {
-  @apply relative rounded-lg shadow-lg border-2 border-blue-900
-         bg-blue-800 select-none cursor-pointer
+  @apply relative rounded-lg border-2 border-[#4a3524] select-none cursor-pointer
          transition-transform duration-150;
   background-image: repeating-linear-gradient(
     45deg,
-    #1e3a8a 0px,
-    #1e3a8a 8px,
-    #1d4ed8 8px,
-    #1d4ed8 16px
+    #cf4b3c 0px,
+    #cf4b3c 8px,
+    #b43a2d 8px,
+    #b43a2d 16px
   );
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .card-back:hover {
-  @apply -translate-y-1 shadow-xl;
+  @apply -translate-y-1;
+  box-shadow: 3px 4px 0 var(--ink);
 }
 
-/* ─── Felt table ───────────────────────────────────────────────────────────── */
+/* ─── 卓 ──────────────────────────────────────────────────────────────────── */
 
+/* 緑のラシャをやめ、地と同じ紙にする。札のふちがこげ茶なので、
+   紙の上でも卓と札の区別はつく。 */
 .felt-table {
-  background: radial-gradient(ellipse at center, #1a6b3c 0%, #0f4c2a 100%);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 2.5px, transparent 2.6px);
+  background-size: 18px 18px;
   @apply relative overflow-hidden;
 }
 
-/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+/* ─── スクロールバー ──────────────────────────────────────────────────────── */
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -70,20 +91,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(74, 53, 36, 0.08);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(74, 53, 36, 0.32);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(74, 53, 36, 0.5);
 }
 
-/* ─── Animations ───────────────────────────────────────────────────────────── */
+/* ─── アニメーション ──────────────────────────────────────────────────────── */
 
 @keyframes card-deal {
   from {
@@ -110,29 +131,38 @@ body {
   animation: bounce-in 0.4s ease-out forwards;
 }
 
-/* ─── Glass panel ──────────────────────────────────────────────────────────── */
+/* ─── 面 ──────────────────────────────────────────────────────────────────── */
 
+/* 半透明のすりガラスをやめる。紙の上では濁るだけで、
+   奥が透けて見えること自体に意味がない。生成りの紙を重ねる。 */
 .glass {
-  @apply bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl;
+  @apply bg-[#fffaf0] border-2 border-[#4a3524] rounded-xl;
 }
 
-/* ─── Button styles ────────────────────────────────────────────────────────── */
+/* ─── ボタン ──────────────────────────────────────────────────────────────── */
 
 .btn-primary {
-  @apply px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-stone-900
-         font-bold rounded-lg shadow-lg transition-all duration-150
+  @apply px-6 py-3 bg-[#ffd277] hover:bg-[#ffdf9c] text-[#4a3524]
+         font-bold rounded-lg border-2 border-[#4a3524] transition-all duration-150
          active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .btn-secondary {
-  @apply px-6 py-3 bg-white/20 hover:bg-white/30 text-white
-         font-semibold rounded-lg border border-white/30 shadow
+  @apply px-6 py-3 bg-[#fffaf0] hover:bg-[#fff3d6] text-[#4a3524]
+         font-semibold rounded-lg border-2 border-[#4a3524]
          transition-all duration-150 active:scale-95
          disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .btn-danger {
-  @apply px-6 py-3 bg-red-600 hover:bg-red-500 text-white
-         font-bold rounded-lg shadow-lg transition-all duration-150
+  @apply px-6 py-3 bg-[#c22f2a] hover:bg-[#a82622] text-white
+         font-bold rounded-lg border-2 border-[#4a3524] transition-all duration-150
          active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-primary:active, .btn-secondary:active, .btn-danger:active {
+  box-shadow: 1px 1px 0 var(--ink);
 }

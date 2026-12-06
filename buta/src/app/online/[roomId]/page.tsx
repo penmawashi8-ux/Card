@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useRef, Dispatch, SetStateAction } from 'react';
+import { Icon } from '@/components/Icon';
 import { useRouter, useParams } from 'next/navigation';
 import type { GameState, Room, GameSettings, PlayerSetupConfig } from '@/types/game';
 import { initializeGame } from '@/lib/gameLogic';
@@ -83,7 +84,7 @@ export default function OnlineRoomPage() {
   if (loading) {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center">
-        <div className="text-white/60 text-lg animate-pulse">読み込み中…</div>
+        <div className="text-[#5c4733] text-lg animate-pulse">読み込み中…</div>
       </div>
     );
   }
@@ -92,8 +93,8 @@ export default function OnlineRoomPage() {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center p-4">
         <div className="glass p-8 max-w-sm w-full text-center">
-          <div className="text-4xl mb-4">⚠️</div>
-          <p className="text-white/80 mb-6">{error ?? 'ルームが見つかりません。'}</p>
+          <Icon name="warn" size={40} className="mx-auto mb-4" />
+          <p className="text-[#4a3524] mb-6">{error ?? 'ルームが見つかりません。'}</p>
           <button
             onClick={() => router.push('/online')}
             className="btn-primary w-full"
@@ -186,28 +187,28 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
       <div className="glass p-6 max-w-sm w-full">
         {/* Room code */}
         <div className="text-center mb-6">
-          <p className="text-white/50 text-xs mb-1">ルームコード</p>
-          <div className="text-4xl font-mono font-bold text-yellow-400 tracking-widest">
+          <p className="text-[#5c4733] text-xs mb-1">ルームコード</p>
+          <div className="text-4xl font-mono font-bold text-[#5c4733] tracking-widest">
             {room.code}
           </div>
-          <p className="text-white/40 text-xs mt-1">友達にこのコードを共有してください</p>
+          <p className="text-[#5c4733] text-xs mt-1">友達にこのコードを共有してください</p>
         </div>
 
         {/* Players list */}
         <div className="mb-4">
-          <p className="text-white/60 text-xs uppercase tracking-wider mb-2">
+          <p className="text-[#5c4733] text-xs uppercase tracking-wider mb-2">
             参加者 {room.players.length} / {room.maxPlayers}人
           </p>
           <div className="space-y-1.5">
             {room.players.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center gap-2 bg-white/5 rounded-lg px-3 py-2"
+                className="flex items-center gap-2 bg-[#fffaf0] rounded-lg px-3 py-2"
               >
-                <span className="text-sm">{p.isHost ? '👑' : '👤'}</span>
-                <span className="text-white/80 text-sm flex-1">{p.name}</span>
+                <Icon name={p.isHost ? 'crown' : 'user'} size={14} />
+                <span className="text-[#4a3524] text-sm flex-1">{p.name}</span>
                 {p.id === playerId && (
-                  <span className="text-xs text-green-400">あなた</span>
+                  <span className="text-xs text-[#5c4733]">あなた</span>
                 )}
               </div>
             ))}
@@ -215,28 +216,28 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
             {Array.from({ length: room.maxPlayers - room.players.length }).map((_, i) => (
               <div
                 key={`cpu-${i}`}
-                className="flex items-center gap-2 bg-white/5 rounded-lg px-3 py-2 opacity-50 border border-dashed border-white/20"
+                className="flex items-center gap-2 bg-[#fffaf0] rounded-lg px-3 py-2 opacity-50 border-2 border-dashed border-[#4a3524]"
               >
-                <span className="text-sm">🤖</span>
-                <span className="text-white/40 text-sm flex-1">CPU {i + 1}（自動補完）</span>
+                <Icon name="cpu" size={14} />
+                <span className="text-[#5c4733] text-sm flex-1">CPU {i + 1}（自動補完）</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Settings summary */}
-        <div className="bg-black/20 rounded-xl px-4 py-3 mb-6 text-xs text-white/50 space-y-1">
-          <p>ラウンド数: <span className="text-white/70">{room.settings.rounds}回</span></p>
+        <div className="bg-[#fdeec9] rounded-xl px-4 py-3 mb-6 text-xs text-[#5c4733] space-y-1">
+          <p>ラウンド数: <span className="text-[#4a3524]">{room.settings.rounds}回</span></p>
           <p>
             同数字ペナルティ:{' '}
-            <span className="text-white/70">
+            <span className="text-[#4a3524]">
               {room.settings.penaltyOnSameNumber ? 'あり' : 'なし'}
             </span>
           </p>
         </div>
 
         {startError && (
-          <div className="mb-3 bg-red-900/60 border border-red-500/40 rounded-xl px-4 py-2 text-red-300 text-sm text-center">
+          <div className="mb-3 bg-[#e68078] border-2 border-[#4a3524] rounded-xl px-4 py-2 text-[#5c4733] text-sm text-center">
             {startError}
           </div>
         )}
@@ -246,7 +247,7 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
             <button
               onClick={() => onStartGame(setStartError, setIsStarting)}
               disabled={isStarting}
-              className="w-full py-3 bg-yellow-500 hover:bg-yellow-400 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-stone-900 font-bold rounded-xl transition-all"
+              className="w-full py-3 bg-[#ffd277] hover:bg-[#ffdf9c] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-[#4a3524] font-bold rounded-xl transition-all"
             >
               {isStarting
                 ? '開始中…'
@@ -254,13 +255,13 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
             </button>
           )}
           {!isHost && (
-            <p className="text-center text-white/40 text-sm py-2 animate-pulse">
+            <p className="text-center text-[#5c4733] text-sm py-2 animate-pulse">
               ホストがゲームを開始するのを待っています…
             </p>
           )}
           <button
             onClick={onLeave}
-            className="w-full py-2 text-white/40 hover:text-white/70 text-sm transition-colors"
+            className="w-full py-2 text-[#5c4733] hover:text-[#4a3524] text-sm transition-colors"
           >
             退出する
           </button>
@@ -311,17 +312,17 @@ function ActiveOnlineGame({
   return (
     <div className="min-h-screen felt-table relative">
       {/* Top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-black/30 backdrop-blur-sm border-b border-white/10">
+      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-[#fdeec9] border-b border-[#4a3524]">
         <div className="flex items-center gap-2">
-          <span className="text-white font-bold text-lg hidden sm:block">
+          <span className="text-[#4a3524] font-bold text-lg hidden sm:block">
             ぶたのしっぽ
           </span>
-          <span className="text-green-400 text-xs bg-green-900/60 px-2 py-0.5 rounded-full">
+          <span className="text-[#5c4733] text-xs bg-[#82b57e] px-2 py-0.5 rounded-full">
             オンライン
           </span>
-          <span className="text-white/50 text-sm">
+          <span className="text-[#5c4733] text-sm">
             ラウンド{' '}
-            <span className="text-yellow-300 font-bold">{state.currentRound}</span>
+            <span className="text-[#5c4733] font-bold">{state.currentRound}</span>
             {' '}/{' '}{state.settings.rounds}
           </span>
         </div>

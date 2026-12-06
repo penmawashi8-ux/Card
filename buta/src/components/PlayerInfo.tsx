@@ -1,6 +1,7 @@
 'use client';
 
 import type { Player } from '@/types/game';
+import { Icon } from '@/components/Icon';
 
 interface PlayerInfoProps {
   player: Player;
@@ -12,28 +13,26 @@ export function PlayerInfo({ player, isCurrentTurn }: PlayerInfoProps) {
   return (
     <div
       className={[
-        'rounded-lg p-2 text-center transition-all duration-300 min-w-[80px]',
+ 'rounded-lg p-2 text-center transition-all duration-300 min-w-[80px]',
         isCurrentTurn
-          ? 'bg-yellow-600/80 ring-2 ring-yellow-400 scale-105 shadow-lg shadow-yellow-500/30'
-          : 'bg-black/40',
+          ? 'bg-[#ffd277] border-2 border-[#4a3524] scale-105'
+          : 'bg-[#fdeec9]',
       ].join(' ')}
     >
       {/* Name row */}
       <div className="flex items-center justify-center gap-1 mb-1">
-        <span className="text-sm" aria-hidden>
-          {player.type === 'cpu' ? '🤖' : '👤'}
-        </span>
-        <span className="text-xs font-bold text-white truncate max-w-[80px]">
+        <Icon name={player.type === 'cpu' ? 'cpu' : 'user'} size={14} />
+        <span className="text-xs font-bold text-[#4a3524] truncate max-w-[80px]">
           {player.name}
         </span>
       </div>
 
       {/* Hand count */}
-      <div className="text-xs text-gray-300">
+      <div className="text-xs text-[#5c4733]">
         手札:{' '}
         <span
           className={`font-bold ${
-            player.hand.length > 5 ? 'text-red-400' : 'text-white'
+            player.hand.length > 5 ? 'text-[#5c4733]' : 'text-[#4a3524]'
           }`}
         >
           {player.hand.length}枚
@@ -41,11 +40,11 @@ export function PlayerInfo({ player, isCurrentTurn }: PlayerInfoProps) {
       </div>
 
       {/* Total penalty */}
-      <div className="text-xs text-gray-400">合計: {player.totalPenaltyCount}枚</div>
+      <div className="text-xs text-[#5c4733]">合計: {player.totalPenaltyCount}枚</div>
 
       {/* Turn indicator */}
       {isCurrentTurn && (
-        <div className="text-xs text-yellow-300 font-bold mt-1 animate-pulse">
+        <div className="text-xs text-[#5c4733] font-bold mt-1 animate-pulse">
           ← 番
         </div>
       )}

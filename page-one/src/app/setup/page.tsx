@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Icon } from '@/components/Icon';
 
 const FIELDS = [
   { key: 'apiKey',            env: 'NEXT_PUBLIC_FIREBASE_API_KEY' },
@@ -21,7 +22,7 @@ function parseConfig(input: string): Record<string, string> | null {
       if (typeof firebaseConfig !== 'undefined') return firebaseConfig;
       if (typeof config !== 'undefined') return config;
       return null;
-    `);
+ `);
     const result = fn();
     if (result && result.apiKey) return result;
   } catch {
@@ -62,15 +63,15 @@ export default function SetupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-felt p-4 flex flex-col gap-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold text-white text-center pt-4">Firebase セットアップ</h1>
-      <p className="text-green-200 text-sm text-center">
+    <div className="min-h-screen p-4 flex flex-col gap-4 max-w-lg mx-auto">
+      <h1 className="text-2xl font-bold text-[#4a3524] text-center pt-4">Firebase セットアップ</h1>
+      <p className="text-[#5c4733] text-sm text-center">
         Firebase コンソール →「プロジェクトの設定」→「マイアプリ」→「SDK の設定と構成」から<br />
         <span className="font-mono text-xs">firebaseConfig</span> オブジェクトをコピーして貼り付けてください
       </p>
 
       <textarea
-        className="w-full h-48 rounded-xl p-3 font-mono text-xs bg-black/40 text-green-200 border border-green-800 focus:outline-none focus:border-green-400 resize-none"
+        className="w-full h-48 rounded-xl p-3 font-mono text-xs bg-[#fffaf0] text-[#4a3524] border-2 border-[#4a3524] focus:outline-none focus:border-[#d8a01a] resize-none"
         placeholder={'const firebaseConfig = {\n  apiKey: "...",\n  ...\n};'}
         value={input}
         onChange={e => setInput(e.target.value)}
@@ -84,18 +85,20 @@ export default function SetupPage() {
       </button>
 
       {error && (
-        <p className="text-red-400 text-sm text-center bg-black/30 rounded-xl p-3">{error}</p>
+        <p className="text-[#5c4733] text-sm text-center bg-[#fdeec9] rounded-xl p-3">{error}</p>
       )}
 
       {values && (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <p className="text-green-300 text-sm font-bold">Vercel の Environment Variables に追加：</p>
+            <p className="text-[#5c4733] text-sm font-bold">Vercel の Environment Variables に追加：</p>
             <button
               onClick={handleCopyAll}
-              className="text-xs bg-green-800 hover:bg-green-700 text-white px-3 py-1 rounded-lg"
+              className="text-xs bg-[#2f8c43] hover:bg-[#246b33] text-[#fffaf0] px-3 py-1 rounded-lg"
             >
-              {copied === 'ALL' ? '✅ コピー済み' : '全部コピー'}
+              {copied === 'ALL'
+                ? <><Icon name="check" size={14} className="inline-block align-[-2px] mr-1" />コピー済み</>
+                : '全部コピー'}
             </button>
           </div>
 
@@ -105,25 +108,25 @@ export default function SetupPage() {
             return (
               <div
                 key={key}
-                className={`rounded-xl p-3 ${isMissing ? 'bg-red-900/40 border border-red-700' : 'bg-black/40 border border-green-900'}`}
+                className={`rounded-xl p-3 ${isMissing ? 'bg-[#eea797] border border-[#d53439]' : 'bg-[#fdeec9] border border-[#2f8c43]'}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-green-400 break-all flex-1">{env}</span>
+                  <span className="font-mono text-xs text-[#5c4733] break-all flex-1">{env}</span>
                   {!isMissing && (
                     <button
                       onClick={() => handleCopy(value, key)}
-                      className="text-xs bg-green-800 hover:bg-green-700 text-white px-2 py-1 rounded-lg shrink-0"
+                      className="text-xs bg-[#2f8c43] hover:bg-[#246b33] text-[#fffaf0] px-2 py-1 rounded-lg shrink-0"
                     >
-                      {copied === key ? '✅' : 'コピー'}
+                      {copied === key ? <Icon name="check" size={14} /> : 'コピー'}
                     </button>
                   )}
                 </div>
-                <div className="font-mono text-xs text-white/80 mt-1 break-all">
+                <div className="font-mono text-xs text-[#4a3524] mt-1 break-all">
                   {isMissing ? (
-                    <span className="text-red-400">
+                    <span className="text-[#5c4733]">
                       {key === 'databaseURL'
-                        ? '⚠️ 未設定 — Firebase コンソールで Realtime Database を作成してください'
-                        : '⚠️ 値が見つかりませんでした'}
+                        ? '未設定 — Firebase コンソールで Realtime Database を作成してください'
+                        : '値が見つかりませんでした'}
                     </span>
                   ) : value}
                 </div>
@@ -131,7 +134,7 @@ export default function SetupPage() {
             );
           })}
 
-          <p className="text-green-400 text-xs text-center mt-2">
+          <p className="text-[#5c4733] text-xs text-center mt-2">
             ぶたのしっぽ・ページワン 両方のVercelプロジェクトに同じ値を設定してください
           </p>
         </div>

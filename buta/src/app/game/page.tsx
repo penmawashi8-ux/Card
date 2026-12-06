@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useId } from 'react';
+import { Icon } from '@/components/Icon';
 import { useRouter } from 'next/navigation';
 import type { GameState, GameSettings, PlayerSetupConfig } from '@/types/game';
 import { initializeGame } from '@/lib/gameLogic';
@@ -47,8 +48,8 @@ export default function GamePage() {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center p-4">
         <div className="glass p-8 max-w-sm w-full text-center">
-          <div className="text-4xl mb-4">⚠️</div>
-          <p className="text-white/80 mb-6">{error}</p>
+          <Icon name="warn" size={40} className="mx-auto mb-4" />
+          <p className="text-[#4a3524] mb-6">{error}</p>
           <button
             onClick={() => router.push('/')}
             className="btn-primary w-full"
@@ -63,7 +64,7 @@ export default function GamePage() {
   if (!initialState) {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center">
-        <div className="text-white/60 text-lg animate-pulse">読み込み中…</div>
+        <div className="text-[#5c4733] text-lg animate-pulse">読み込み中…</div>
       </div>
     );
   }
@@ -105,14 +106,14 @@ function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps)
   return (
     <div className="min-h-screen felt-table relative">
       {/* ── Top bar ──────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-black/30 backdrop-blur-sm border-b border-white/10">
+      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-[#fdeec9] border-b border-[#4a3524]">
         <div className="flex items-center gap-2">
-          <span className="text-white font-bold text-lg hidden sm:block">
+          <span className="text-[#4a3524] font-bold text-lg hidden sm:block">
             ぶたのしっぽ
           </span>
-          <span className="text-white/50 text-sm">
+          <span className="text-[#5c4733] text-sm">
             ラウンド{' '}
-            <span className="text-yellow-300 font-bold">{state.currentRound}</span>
+            <span className="text-[#5c4733] font-bold">{state.currentRound}</span>
             {' '}/{' '}{state.settings.rounds}
           </span>
         </div>
