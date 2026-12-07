@@ -109,7 +109,7 @@ export default function CircleBoard({
     <div
       className="relative w-full"
       style={{ paddingBottom: '60%' }}
-      aria-label="Card circle"
+      aria-label="円形に並んだ台札"
     >
       {positions.map(({ x, y }, idx) => {
         const hasCard = availableIndices.has(idx);

@@ -106,7 +106,7 @@ export default function PlayerHand({
                     className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#c22f2a] rounded-full
                                border border-[#4a3524]
                                flex items-center justify-center text-white text-[8px] font-bold"
-                    title="Playing this card will cause a penalty"
+                    title="この札を出すと山を引き取ります"
                   >
                     !
                   </span>

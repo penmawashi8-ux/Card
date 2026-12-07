@@ -87,7 +87,7 @@ export function CardComponent({
         role={onClick && !disabled ? 'button' : undefined}
         tabIndex={onClick && !disabled ? 0 : undefined}
         onKeyDown={onClick && !disabled ? handleKey : undefined}
-        aria-label="Card (face-down)"
+        aria-label="裏向きの札"
       >
         <div className="absolute inset-1 rounded border border-[#fff3d6]/60 flex items-center justify-center">
           <span className="text-[#fff3d6] font-bold text-xs">P1</span>

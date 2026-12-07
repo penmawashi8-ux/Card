@@ -235,7 +235,7 @@ export function GameSetup({ onStart }: GameSetupProps) {
                 }))
               }
               className={[
- 'relative w-11 h-6 rounded-full transition-colors shrink-0',
+ 'relative w-11 h-6 rounded-full transition-colors shrink-0 shadow-[inset_0_0_0_2px_#4a3524]',
                 settings.penaltyOnSameNumber ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]',
               ].join(' ')}
               aria-checked={settings.penaltyOnSameNumber}
@@ -243,7 +243,7 @@ export function GameSetup({ onStart }: GameSetupProps) {
             >
               <span
                 className={[
- 'absolute top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform',
+ 'absolute left-0 top-1 w-4 h-4 bg-[#fffaf0] rounded-full shadow-[inset_0_0_0_1.5px_#4a3524] transition-transform',
                   settings.penaltyOnSameNumber ? 'translate-x-6' : 'translate-x-1',
                 ].join(' ')}
               />

@@ -43,10 +43,10 @@ function Toggle({ value, onChange, label, description }: {
       <button
         type="button"
         onClick={() => onChange(!value)}
-        className={`relative w-12 h-6 rounded-full transition-colors ${value ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]'}`}
+        className={`relative w-12 h-6 rounded-full transition-colors shadow-[inset_0_0_0_2px_#4a3524] ${value ? 'bg-[#d8a01a]' : 'bg-[#fdeec9]'}`}
       >
         <span
-          className={`absolute left-0 top-1 w-4 h-4 bg-[#fdeec9] rounded-full shadow transition-transform ${
+          className={`absolute left-0 top-1 w-4 h-4 bg-[#fffaf0] rounded-full shadow-[inset_0_0_0_1.5px_#4a3524] transition-transform ${
             value ? 'translate-x-7' : 'translate-x-1'
           }`}
         />
