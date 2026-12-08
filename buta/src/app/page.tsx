@@ -122,9 +122,10 @@ export default function Home() {
         <div className="mt-4 text-center">
           <a
             href="https://www.boardgamecat.com"
+            target="_top"
             className="text-[#5c4733] hover:text-[#4a3524] text-xs transition-colors"
           >
-            ← トップに戻る
+            ← ボドゲ広場へもどる
           </a>
         </div>
       </div>
