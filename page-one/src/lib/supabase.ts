@@ -17,6 +17,7 @@ import {
 } from 'firebase/database';
 
 import type { GameSettings, GameState, Room, PlayerSetupConfig } from '@/types/game';
+import { safeName } from './ngName';
 
 const firebaseConfig = {
   apiKey:            process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -51,19 +52,36 @@ function generateRoomCode(): string {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
+/**
+ * 保存されている名前を、画面に出す前に通す。
+ * 下ネタを弾く決まりを入れる前に作られた部屋にも効かせたいので、
+ * 入力のときだけでなく、読み出すたびにここで直す。
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function cleanNames<T extends { name?: any }>(list: T[]): T[] {
+  return list.map(p =>
+    typeof p?.name === 'string' && p.name !== safeName(p.name)
+      ? { ...p, name: safeName(p.name) }
+      : p);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapToRoom(id: string, data: Record<string, any>): Room {
   const players = data.players ?? [];
+  const clean = cleanNames(players) as Room['players'];
   return {
     id,
     code:      data.code,
     hostId:    data.hostId,
     status:    data.status,
-    gameState: data.gameState ?? null,
+    gameState: data.gameState
+      ? { ...data.gameState, players: cleanNames(data.gameState.players ?? []) }
+      : null,
     settings:  data.settings,
-    players,
+    players: clean,
     password:  data.password ?? null,
     isPublic:  data.isPublic ?? true,
-    hostName:  data.hostName || players[0]?.name || '',
+    hostName:  safeName(data.hostName || clean[0]?.name || '', ''),
     createdAt: data.createdAt ?? 0,
   };
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import Link from 'next/link';
 import type { GameSettings } from '@/types/game';
+import { nameError } from '@/lib/ngName';
 
 const RANDOM_NAME_PREFIXES = ['ぶた', 'パンダ', 'ネコ', 'キツネ', 'タヌキ', 'クマ', 'ウサギ', 'ライオン'];
 
@@ -40,6 +41,11 @@ export function RoomLobby({
   // Join by code (fallback)
   const [joinCode, setJoinCode] = useState('');
   const [joinName, setJoinName] = useState('');
+
+  // 下ネタの名前は、同じ部屋の人の画面にそのまま出てしまうので入力の時点で止める
+  const createNg = nameError(createName);
+  const joinNg = nameError(joinName);
+
 
   if (!isSupabaseEnabled) {
     return (
@@ -199,8 +205,13 @@ export function RoomLobby({
             />
           </div>
 
+          {createNg && (
+            <p className="text-[#c0392f] text-xs leading-relaxed">{createNg}</p>
+          )}
+
           <button
             type="button"
+            disabled={!!createNg}
             onClick={() =>
               onCreateRoom(
                 createName.trim() || generateRandomName(),
@@ -258,13 +269,17 @@ export function RoomLobby({
             />
           </div>
 
+          {joinNg && (
+            <p className="text-[#c0392f] text-xs leading-relaxed">{joinNg}</p>
+          )}
+
           <button
             type="button"
             onClick={() =>
               joinCode.length >= 4 &&
               onJoinRoom(joinCode, joinName.trim() || generateRandomName())
             }
-            disabled={joinCode.length < 4}
+            disabled={joinCode.length < 4 || !!joinNg}
             className="w-full py-3 bg-[#fdeec9] hover:bg-[#fdeec9] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#4a3524] font-bold rounded-xl transition-all"
           >
             コードで参加する

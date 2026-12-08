@@ -20,6 +20,7 @@ import {
 } from 'firebase/database';
 
 import type { GameSettings, GameState, Room, RoomPlayer, Player, Card, PlayerSetupConfig } from '@/types/game';
+import { safeName } from './ngName';
 
 // ─── Firebase array normalization ─────────────────────────────────────────────
 
@@ -59,7 +60,7 @@ function normalizeGameState(gs: unknown): GameState | null {
   }));
   return {
     ...(state as unknown as GameState),
-    players,
+    players: cleanNames(players),
     circleCards: normalizeCircleCards(state.circleCards),
     centralPile: toArray<Card>(state.centralPile),
   };
@@ -105,8 +106,23 @@ function generateRoomCode(): string {
 // ─── Data mapper ──────────────────────────────────────────────────────────────
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
+/**
+ * 保存されている名前を、画面に出す前に通す。
+ * 下ネタを弾く決まりを入れる前に作られた部屋にも効かせたいので、
+ * 入力のときだけでなく、読み出すたびにここで直す。
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function cleanNames<T extends { name?: any }>(list: T[]): T[] {
+  return list.map(p =>
+    typeof p?.name === 'string' && p.name !== safeName(p.name)
+      ? { ...p, name: safeName(p.name) }
+      : p);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapToRoom(id: string, data: Record<string, any>): Room {
   const players = toArray<RoomPlayer>(data.players);
+  const clean = cleanNames(players);
   return {
     id,
     code:       data.code,
@@ -114,12 +130,12 @@ function mapToRoom(id: string, data: Record<string, any>): Room {
     status:     data.status,
     gameState:  normalizeGameState(data.gameState),
     settings:   data.settings,
-    players,
+    players:    clean,
     maxPlayers: data.maxPlayers ?? 4,
     password:   data.password ?? null,
     isPublic:   data.isPublic ?? true,
     // Fall back to first player's name for rooms created before hostName was added
-    hostName:   data.hostName || players[0]?.name || '',
+    hostName:   safeName(data.hostName || clean[0]?.name || '', ''),
     createdAt:  data.createdAt ?? 0,
   };
 }
