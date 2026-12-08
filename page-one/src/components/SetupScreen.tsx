@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
+import RulesSheet from '@/components/RulesSheet';
 import type { GameSettings, PlayerSetupConfig, PlayerType } from '@/types/game';
 
 interface SetupScreenProps {
@@ -60,6 +61,7 @@ function Toggle({ value, onChange, label, description }: {
 
 export default function SetupScreen({ onStart }: SetupScreenProps) {
   const [settings, setSettings] = useState<GameSettings>(DEFAULT_SETTINGS);
+  const [showRules, setShowRules] = useState(false);
   const [players, setPlayers] = useState<PlayerSetupConfig[]>(DEFAULT_PLAYERS_3);
 
   function handlePlayerCountChange(count: 3 | 4) {
@@ -215,7 +217,21 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
           <p>• 最高強度のカードを出したプレイヤーがトリック勝ち</p>
           <p>• 手札1枚になったら「ページワン！」を宣言</p>
           <p>• 最初に手札を0枚にしたプレイヤーがラウンド勝ち</p>
+          <button
+            type="button"
+            onClick={() => setShowRules(true)}
+            className="btn-secondary mt-3 w-full text-xs py-2"
+          >
+            くわしいあそびかたを読む
+          </button>
         </div>
+
+        <RulesSheet
+          open={showRules}
+          onClose={() => setShowRules(false)}
+          banJokerWin={settings.banJokerWin}
+          autoPageOne={settings.autoPageOne}
+        />
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ import GameBoard from '@/components/GameBoard';
 import RoundEndScreen from '@/components/RoundEndScreen';
 import GameEndScreen from '@/components/GameEndScreen';
 import SoundToggle from '@/components/SoundToggle';
+import RulesSheet from '@/components/RulesSheet';
 import { rememberPlayerId, recallPlayerId } from '@/lib/playerId';
 
 // ─── Page component ───────────────────────────────────────────────────────────
@@ -291,6 +292,9 @@ function ActiveOnlineGame({
   const { state, isAnimating, flippingCard, performAction, startNextRound, resetGame } =
     useGame(initialState, { playerId, roomId });
 
+  // あそびかた。遊んでいる最中にも開けるようにしておく
+  const [showRules, setShowRules] = useState(false);
+
   // Mark room as finished when game ends so it disappears from the room list
   useEffect(() => {
     if (state.phase === 'game_end') {
@@ -329,6 +333,16 @@ function ActiveOnlineGame({
 
         <div className="flex items-center gap-2">
           <SoundToggle />
+          {/* 遊んでいる最中でもルールを読めるように */}
+          <button
+            type="button"
+            onClick={() => setShowRules(true)}
+            aria-label="あそびかた"
+            title="あそびかた"
+            className="btn-secondary text-xs px-2 py-1.5"
+          >
+            <Icon name="help" size={16} />
+          </button>
           <button
             type="button"
             onClick={onReturnToLobby}
@@ -338,6 +352,12 @@ function ActiveOnlineGame({
           </button>
         </div>
       </div>
+
+      <RulesSheet
+        open={showRules}
+        onClose={() => setShowRules(false)}
+        sameNumberPenalty={state.settings.penaltyOnSameNumber}
+      />
 
       <main>
         <GameBoard

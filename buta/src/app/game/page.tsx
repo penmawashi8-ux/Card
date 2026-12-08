@@ -10,6 +10,7 @@ import GameBoard from '@/components/GameBoard';
 import RoundEndScreen from '@/components/RoundEndScreen';
 import GameEndScreen from '@/components/GameEndScreen';
 import SoundToggle from '@/components/SoundToggle';
+import RulesSheet from '@/components/RulesSheet';
 
 // ─── Config shape stored in localStorage ─────────────────────────────────────
 
@@ -93,6 +94,9 @@ function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps)
   const { state, isAnimating, flippingCard, performAction, startNextRound, resetGame } =
     useGame(initialState, { playerId });
 
+  // あそびかた。遊んでいる最中にも開けるようにしておく
+  const [showRules, setShowRules] = useState(false);
+
   const handleFlipCircleCard = useCallback(
     (index: number) => performAction('circle', index),
     [performAction],
@@ -120,6 +124,16 @@ function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps)
 
         <div className="flex items-center gap-2">
           <SoundToggle />
+          {/* 遊んでいる最中でもルールを読めるように */}
+          <button
+            type="button"
+            onClick={() => setShowRules(true)}
+            aria-label="あそびかた"
+            title="あそびかた"
+            className="btn-secondary text-xs px-2 py-1.5"
+          >
+            <Icon name="help" size={16} />
+          </button>
           <button
             type="button"
             onClick={onReturnToMenu}
@@ -129,6 +143,12 @@ function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps)
           </button>
         </div>
       </div>
+
+      <RulesSheet
+        open={showRules}
+        onClose={() => setShowRules(false)}
+        sameNumberPenalty={state.settings.penaltyOnSameNumber}
+      />
 
       {/* ── Game board ───────────────────────────────────────────────── */}
       <main>

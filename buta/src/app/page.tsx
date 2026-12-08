@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { GameSettings, PlayerSetupConfig } from '@/types/game';
 import { GameSetup } from '@/components/GameSetup';
+import RulesSheet from '@/components/RulesSheet';
 
 const STORAGE_KEY = 'buta_game_config';
 
@@ -13,6 +14,7 @@ export default function Home() {
   const router = useRouter();
   const [showSetup, setShowSetup] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [showRules, setShowRules] = useState(false);
 
   function handleStartGame(settings: GameSettings, players: PlayerSetupConfig[]) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, players }));
@@ -111,9 +113,18 @@ export default function Home() {
                 <strong className="text-[#4a3524]">勝利条件：</strong>
                 全カードが使われたとき、手札が最も少ないプレイヤーの勝ち！
               </p>
+              <button
+                type="button"
+                onClick={() => setShowRules(true)}
+                className="btn-secondary mt-2 w-full text-xs py-2"
+              >
+                くわしいあそびかたを読む
+              </button>
             </div>
           )}
         </div>
+
+        <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
 
         <p className="text-center text-[#5c4733] text-xs mt-6">
           3〜6人対応 · CPU 3難易度 · オンライン対応

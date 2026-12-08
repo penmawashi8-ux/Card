@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Icon } from '@/components/Icon';
+import RulesSheet from '@/components/RulesSheet';
 import type {
   GameSettings,
   PlayerSetupConfig,
@@ -31,6 +32,7 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
     penaltyOnSameNumber: false,
   });
   const [players, setPlayers] = useState<PlayerSetupConfig[]>(DEFAULT_PLAYERS);
+  const [showRules, setShowRules] = useState(false);
 
   function addPlayer() {
     if (players.length >= 6) return;
@@ -277,7 +279,16 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
           <p>• 台札と<strong className="text-[#4a3524]">マーク</strong>が同じならペナルティ。山をすべて引き取ります</p>
           <p>• 手札の中身が分かっているカードを代わりに出すこともできます</p>
           <p>• 最後に手札がいちばん少ない人の勝ちです</p>
+          <button
+            type="button"
+            onClick={() => setShowRules(true)}
+            className="btn-secondary mt-3 w-full text-xs py-2"
+          >
+            くわしいあそびかたを読む
+          </button>
         </div>
+
+        <RulesSheet open={showRules} onClose={() => setShowRules(false)} />
       </div>
     </div>
   );

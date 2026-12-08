@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import type { GameState, Suit } from '@/types/game';
 import { canPlayCard } from '@/lib/gameLogic';
 import { CardComponent } from './CardComponent';
@@ -7,6 +8,8 @@ import TrickArea from './TrickArea';
 import DrawPile from './DrawPile';
 import SuitPicker from './SuitPicker';
 import SoundToggle from './SoundToggle';
+import RulesSheet from './RulesSheet';
+import Icon from './Icon';
 
 interface GameBoardProps {
   state: GameState;
@@ -25,6 +28,9 @@ export default function GameBoard({
   onDeclareJokerSuit,
   onDeclarePageOne,
 }: GameBoardProps) {
+  // あそびかた。遊んでいる最中にも開けるようにしておく
+  const [showRules, setShowRules] = useState(false);
+
   const currentPlayer = state.players[state.currentPlayerIndex];
   const human = state.players[humanPlayerIndex];
   const isHumanTurn =
@@ -59,7 +65,24 @@ export default function GameBoard({
           {state.message}
         </span>
         <SoundToggle />
+        {/* 遊んでいる最中でもルールを読めるように */}
+        <button
+          type="button"
+          onClick={() => setShowRules(true)}
+          aria-label="あそびかた"
+          title="あそびかた"
+          className="shrink-0 text-[#4a3524] px-1.5 py-1"
+        >
+          <Icon name="help" size={17} />
+        </button>
       </div>
+
+      <RulesSheet
+        open={showRules}
+        onClose={() => setShowRules(false)}
+        banJokerWin={state.settings.banJokerWin}
+        autoPageOne={state.settings.autoPageOne}
+      />
 
       {/* ── Opponents ───────────────────────────────────────────── */}
       <div className="shrink-0 flex justify-around items-center px-2 py-1.5 gap-1 bg-[#fffaf0]">
