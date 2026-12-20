@@ -39,7 +39,7 @@ export default function Home() {
     <div className="min-h-screen felt-table flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-sm">
         {/* Title */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8" data-embed-hide>
           <h1 className="text-4xl font-bold text-[#4a3524] mb-1 tracking-tight">
             ページワン
           </h1>

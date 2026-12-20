@@ -94,6 +94,20 @@ export default function RootLayout({
   return (
     <html lang="ja" className={`h-full ${bodyFont.variable} ${headFont.variable}`}>
       <body className="h-full antialiased">
+        {/*
+          ボドゲ広場の /games/page-one は、このアプリを iframe で埋め込んだうえで
+          親ページ側に「ページワン」の見出しを出している。枠の中でも同じ見出しを
+          出すと二重になるので、枠の中にいるときだけ目印を付けて隠す。
+          本文より先に実行させて、一瞬見えてから消えるのを防いでいる。
+          （別ドメインからの埋め込みでは window.top を読むと例外になるので、
+            その場合も「枠の中」として扱う）
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(window.self!==window.top)document.documentElement.setAttribute('data-embed','1')}catch(e){document.documentElement.setAttribute('data-embed','1')}",
+          }}
+        />
         {children}
         <UpdateBanner />
         <HandoffBridge />

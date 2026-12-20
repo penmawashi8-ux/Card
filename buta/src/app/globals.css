@@ -166,3 +166,11 @@ h1, h2, h3 {
 .btn-primary:active, .btn-secondary:active, .btn-danger:active {
   box-shadow: 1px 1px 0 var(--ink);
 }
+
+/* ボドゲ広場の /games/pig-tail は、このページを iframe で埋め込んだうえで
+   親ページ側に「ぶたのしっぽ」の見出しと説明文を出している。枠の中でも同じものを
+   出すと二重になるので、layout.tsx が付ける data-embed を見て隠す。
+   単独で開いたとき（ボドゲ広場の枠の外）は、これまでどおり表示される。 */
+html[data-embed='1'] [data-embed-hide] {
+  display: none;
+}

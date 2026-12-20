@@ -41,7 +41,7 @@ export default function Home() {
       <div className="w-full max-w-sm">
 
         {/* Title */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8" data-embed-hide>
           <h1 className="text-4xl font-bold text-[#4a3524] mb-1 tracking-tight">
             ぶたのしっぽ
           </h1>
