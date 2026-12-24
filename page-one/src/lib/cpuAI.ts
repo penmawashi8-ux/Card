@@ -15,12 +15,73 @@ export function chooseCpuCard(state: GameState): string {
   const player = state.players[state.currentPlayerIndex];
   const { phase } = state;
 
+  if (state.settings.cpuLevel === 'strong') {
+    return phase === 'leading' ? strongLead(player, state) : strongFollow(player, state);
+  }
+
   if (phase === 'leading') {
     return chooseLeadCard(player, state);
   } else {
     return chooseFollowCard(player, state);
   }
 }
+
+// ─── つよい ───────────────────────────────────────────────────────────────────
+// 打ちかたの根拠: SKULL リポジトリ hub/analysis/page-one（「おすすめ」）
+
+const ALL_SUITS: Suit[] = ['hearts', 'diamonds', 'clubs', 'spades'];
+
+/** 自分の枚数 ＋ そのマークを持っていないと分かっている相手の数。同じなら強い札があるほう */
+function bestSuit(player: Player, state: GameState, mustHold: boolean): Suit {
+  let best: Suit = 'spades';
+  let bestScore = -1;
+  for (const suit of ALL_SUITS) {
+    const mine = player.hand.filter((c) => c.suit === suit);
+    if (mustHold && mine.length === 0) continue;
+    const empty = state.players.filter(
+      (p) => p.id !== player.id && state.knownVoids?.[p.id]?.includes(suit)
+    ).length;
+    const top = Math.max(0, ...mine.map(cardStrength));
+    const score = mine.length + empty + top / 100;
+    if (score > bestScore) {
+      bestScore = score;
+      best = suit;
+    }
+  }
+  return best;
+}
+
+function strongLead(player: Player, state: GameState): string {
+  const { hand } = player;
+  const joker = hand.find((c) => c.isJoker);
+  const others = hand.filter((c) => !c.isJoker);
+  if (joker && (others.length === 0 || hand.length === 2)) return joker.id;
+  const suit = bestSuit(player, state, true);
+  return others
+    .filter((c) => c.suit === suit)
+    .reduce((a, b) => (cardStrength(b) > cardStrength(a) ? b : a)).id;
+}
+
+function strongFollow(player: Player, state: GameState): string {
+  const { hand } = player;
+  const { cards } = state.currentTrick;
+  const suit = getEffectiveSuit(state.currentTrick);
+  const joker = hand.find((c) => c.isJoker);
+  const mine = hand
+    .filter((c) => !c.isJoker && c.suit === suit)
+    .sort((a, b) => cardStrength(a) - cardStrength(b));
+  if (mine.length === 0) return joker!.id;
+  const top = Math.max(-1, ...cards.map((tc) => cardStrength(tc.card)));
+  const winner = mine.find((c) => cardStrength(c) > top);
+  const isLast =
+    cards.length + (state.currentTrick.passedSeats?.length ?? 0) === state.players.length - 1;
+  const jokerPlayed = cards.some((tc) => tc.card.isJoker);
+  // 残り2枚なら、ジョーカーで親を取って最後の1枚を出す
+  if (joker && hand.length === 2 && !jokerPlayed && !(isLast && winner)) return joker.id;
+  return (winner ?? mine[0]).id;
+}
+
+// ─── ふつう ───────────────────────────────────────────────────────────────────
 
 /**
  * Choose a lead card for CPU.
@@ -119,6 +180,8 @@ function chooseFollowCard(player: Player, state: GameState): string {
 export function chooseCpuSuit(state: GameState): Suit {
   const player = state.players[state.currentPlayerIndex];
   const nonJokers = player.hand.filter((c) => !c.isJoker);
+
+  if (state.settings.cpuLevel === 'strong') return bestSuit(player, state, false);
 
   if (nonJokers.length === 0) {
     return 'spades'; // arbitrary default

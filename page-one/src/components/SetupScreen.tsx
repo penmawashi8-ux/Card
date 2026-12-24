@@ -14,6 +14,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   playerCount: 3,
   autoPageOne: false,
   banJokerWin: false,
+  cpuLevel: 'normal',
 };
 
 const DEFAULT_PLAYERS_3: PlayerSetupConfig[] = [
@@ -136,6 +137,28 @@ export default function SetupScreen({ onStart }: SetupScreenProps) {
                     }`}
                   >
                     {n}人
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* CPU level */}
+            <div className="mb-4">
+              <label className="block text-[#5c4733] text-sm mb-2">CPUの強さ</label>
+              <div className="flex gap-2">
+                {([['normal', 'ふつう'], ['strong', 'つよい']] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={settings.cpuLevel === id}
+                    onClick={() => setSettings((s) => ({ ...s, cpuLevel: id }))}
+                    className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${
+                      settings.cpuLevel === id
+                        ? 'bg-[#ffd277] text-[#4a3524] border-2 border-[#4a3524]'
+                        : 'bg-[#fffaf0] text-[#4a3524] hover:bg-[#fdeec9]'
+                    }`}
+                  >
+                    {label}
                   </button>
                 ))}
               </div>

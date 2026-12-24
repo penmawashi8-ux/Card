@@ -66,6 +66,7 @@ export interface GameSettings {
   playerCount: 3 | 4;
   autoPageOne: boolean;  // system declares automatically
   banJokerWin: boolean;  // cannot win by playing Joker as last card
+  cpuLevel?: 'normal' | 'strong'; // CPUの強さ。無ければ normal
 }
 
 // ─── Game State ───────────────────────────────────────────────────────────────
@@ -77,6 +78,8 @@ export interface RoundScore {
 }
 
 export interface GameState {
+  /** 山札を引いたことで、持っていないと全員に分かったマーク（プレイヤーIDごと） */
+  knownVoids?: Record<string, Suit[]>;
   phase: GamePhase;
   players: Player[];
   drawPile: Card[];

@@ -113,6 +113,7 @@ export function initializeRound(state: GameState): GameState {
   return {
     ...state,
     phase: 'leading',
+    knownVoids: {},
     players,
     drawPile,
     discardPile: [],
@@ -280,6 +281,20 @@ export function playFollowCard(state: GameState, cardId: string): GameState {
   return advanceToNextFollower(newState, playerIndex);
 }
 
+/** そのマークを引きに行った＝持っていない。2枚目以降を引いたら、ほかのマークは分からなくなる */
+function markVoid(state: GameState, forget: boolean): Record<string, Suit[]> {
+  const id = state.players[state.currentPlayerIndex].id;
+  const suit = getEffectiveSuit(state.currentTrick);
+  const before = forget ? [] : state.knownVoids?.[id] ?? [];
+  const after = suit && !before.includes(suit) ? [...before, suit] : before;
+  return { ...state.knownVoids, [id]: after };
+}
+
+/** 罰で札をもらったら、持っていないマークは分からなくなる */
+function clearVoid(state: GameState, seat: number): Record<string, Suit[]> {
+  return { ...state.knownVoids, [state.players[seat].id]: [] };
+}
+
 export function drawOneCard(state: GameState): { newState: GameState; drawnCard: Card | null } {
   let drawPile = [...state.drawPile];
   let discardPile = [...state.discardPile];
@@ -311,6 +326,7 @@ export function drawOneCard(state: GameState): { newState: GameState; drawnCard:
       drawPile,
       discardPile,
       drawnCardsThisTurn: state.drawnCardsThisTurn + 1,
+      knownVoids: markVoid(state, state.drawnCardsThisTurn >= 1),
       drawingPlayerId: state.players[playerIndex].id,
       message: `${state.players[playerIndex].name} がカードを引いています...`,
     },
@@ -342,6 +358,7 @@ export function passWithoutCards(state: GameState): GameState {
   const next: GameState = {
     ...state,
     currentTrick,
+    knownVoids: markVoid(state, false),
     drawingPlayerId: null,
     drawnCardsThisTurn: 0,
   };
@@ -494,6 +511,7 @@ export function advanceAfterTrickResult(state: GameState): GameState {
         return {
           ...state,
           phase: 'leading',
+          knownVoids: clearVoid(state, roundWinnerIdx),
           players: newPlayers,
           drawPile,
           discardPile,
@@ -618,6 +636,7 @@ export function applyPageOnePenaltyAndAdvance(state: GameState): GameState {
 
   const penalizedState = {
     ...state,
+    knownVoids: clearVoid(state, playerIndex),
     players: newPlayers,
     drawPile,
     discardPile,
