@@ -65,7 +65,7 @@ export default function RoundEndScreen({
                     {player.penaltyCountThisRound}
                   </span>
                   <span className="text-[#5c4733] text-xs ml-1">
-                    this round
+                    枚
                   </span>
                 </div>
               </div>

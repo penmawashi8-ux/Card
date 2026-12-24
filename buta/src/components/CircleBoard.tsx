@@ -151,7 +151,7 @@ export default function CircleBoard({
       })}
 
       {/* Remaining card count badge */}
-      <div className="absolute bottom-1 right-2 text-[#5c4733] text-xs">
+      <div className="absolute bottom-0 right-0 z-20 rounded-full bg-[#fffaf0] px-2 py-0.5 text-[#5c4733] text-xs">
         残り {availableIndices.size} / {total} 枚
       </div>
     </div>

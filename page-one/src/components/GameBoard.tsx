@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GameState, Suit } from '@/types/game';
 import { canPlayCard } from '@/lib/gameLogic';
 import { CardComponent } from './CardComponent';
@@ -41,6 +41,26 @@ export default function GameBoard({
     isHumanTurn &&
     (state.phase === 'leading' || state.phase === 'following');
   const isLeading = state.phase === 'leading';
+
+  // 手札が多いと、出せる札が画面の外に隠れる。引いてきた札は右はしに付くので、
+  // 見えている札が全部薄く、何も押せないように見えてしまう。
+  // 自分の番で出せる札が1枚も見えていなければ、見えるところまで動かす。
+  const handRef = useRef<HTMLDivElement>(null);
+  const handSize = human.hand.length;
+  useEffect(() => {
+    const strip = handRef.current;
+    if (!canPlay || !strip) return;
+    const cards = [...strip.querySelectorAll<HTMLElement>('[role="button"]')];
+    if (!cards.length) return;
+    const box = strip.getBoundingClientRect();
+    const seen = cards.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.left >= box.left - 2 && r.right <= box.right + 2;
+    });
+    if (seen) return;
+    const r = cards[0].getBoundingClientRect();
+    strip.scrollBy({ left: r.left - box.left - (box.width - r.width) / 2, behavior: 'smooth' });
+  }, [canPlay, handSize, state.currentTrick]);
 
   const showPageOneButton =
     state.phase === 'page_one_pending' &&
@@ -188,7 +208,7 @@ export default function GameBoard({
         )}
 
         {/* Hand */}
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+        <div ref={handRef} className="flex gap-1.5 overflow-x-auto pb-0.5">
           {human.hand.length === 0 ? (
             <div className="text-[#5c4733] text-sm py-3 w-full text-center">
               手札なし

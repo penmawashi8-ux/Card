@@ -64,8 +64,8 @@ export default function GameBoard({
 
         <div className="text-[#5c4733] text-xs">
           {state.settings.penaltyOnSameNumber && (
-            <span className="bg-[#f2baa7] text-[#5c4733] px-2 py-0.5 rounded text-xs border-2 border-[#4a3524]">
-              Same # = Penalty
+            <span className="inline-block whitespace-nowrap bg-[#f2baa7] text-[#5c4733] px-2 py-0.5 rounded text-xs border-2 border-[#4a3524]">
+              同じ数字もNG
             </span>
           )}
         </div>
@@ -132,7 +132,12 @@ export default function GameBoard({
       {/* ── Turn instruction banner ──────────────────────────────────── */}
       {isHumanTurn && (
         <div className="glass px-4 py-2 text-center animate-float-in">
-          <p className="text-[#5c4733] font-semibold text-sm">あなたのターン</p>
+          <p className="text-[#5c4733] font-semibold text-sm">
+            {/* 1台を回して遊ぶときは、だれの番かを名前で出す */}
+            {state.players.filter((p) => p.type === 'human').length > 1
+              ? `${currentPlayer.name}のターン`
+              : 'あなたのターン'}
+          </p>
           {hasHandCards ? (
             <p className="text-[#5c4733] text-xs mt-0.5">
               円のカードをめくるか、手札のカードを出してください。

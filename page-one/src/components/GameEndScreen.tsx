@@ -16,7 +16,10 @@ export default function GameEndScreen({
 }: GameEndScreenProps) {
   const standings = getStandings(state.players);
   const winner = standings[0];
-  const isWinnerHuman = winner.type === 'human';
+  // 人間が2人以上いるとき（1台を回す・オンライン）は「あなた」では誰か分からない
+  const isWinnerHuman =
+    winner.type === 'human' &&
+    state.players.filter((p) => p.type === 'human').length === 1;
 
   return (
     <div className="fixed inset-0 bg-[#4a3524]/55 flex items-center justify-center z-50 p-4">

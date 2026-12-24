@@ -4,6 +4,8 @@ import React from 'react';
 import type { GameState } from '@/types/game';
 import { getStandings } from '@/lib/gameLogic';
 
+const CPU_LEVEL = { easy: '弱い', normal: '普通', hard: '強い' };
+
 interface GameEndScreenProps {
   state: GameState;
   humanPlayerIndex: number;
@@ -26,22 +28,21 @@ export default function GameEndScreen({
     <div className="fixed inset-0 bg-[#4a3524]/55 flex items-center justify-center z-50 p-4">
       <div className="glass max-w-lg w-full p-8 text-center animate-bounce-in">
         <h2 className="text-3xl font-bold text-[#5c4733] mb-2">
-          {isViewerWinner ? 'You Win!' : `${winner.name} Wins!`}
+          {isViewerWinner ? 'あなたの勝ち！' : `${winner.name} の勝ち！`}
         </h2>
         <p className="text-[#5c4733] mb-2">
           {isViewerWinner
             ? 'おめでとう！ペナルティがいちばん少なく終えました。'
-            : `${winner.name}の勝ちです！`}
+            : 'ペナルティがいちばん少なく終えました。'}
         </p>
         <p className="text-[#5c4733] text-sm mb-8">
-          Game complete after {state.settings.rounds} round
-          {state.settings.rounds !== 1 ? 's' : ''}
+          {state.settings.rounds} ラウンド終了
         </p>
 
         {/* Final standings */}
         <div className="bg-[#fdeec9] rounded-xl p-4 mb-8">
           <h3 className="text-[#5c4733] text-xs uppercase tracking-wide mb-4">
-            Final Standings
+            最終順位
           </h3>
           <div className="space-y-2">
             {standings.map((player, rank) => {
@@ -69,8 +70,8 @@ export default function GameEndScreen({
                       </p>
                       <p className="text-[#5c4733] text-xs">
                         {player.type === 'cpu'
-                          ? `CPU · ${player.cpuDifficulty ?? 'normal'}`
-                          : 'Human'}
+                          ? `CPU · ${CPU_LEVEL[player.cpuDifficulty ?? 'normal']}`
+                          : '人間'}
                       </p>
                     </div>
                   </div>
@@ -93,7 +94,7 @@ export default function GameEndScreen({
         {/* Buttons */}
         <div className="flex flex-col gap-3">
           <button onClick={onPlayAgain} className="btn-primary w-full text-base">
-            Play Again
+            もう一度プレイ
           </button>
           <div className="flex flex-col sm:flex-row gap-3">
             <button onClick={onReturnToMenu} className="btn-secondary flex-1 text-base">

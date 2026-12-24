@@ -88,11 +88,17 @@ interface ActiveGameProps {
 }
 
 function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps) {
-  // First human player is always index 0 for local games
-  const humanPlayerIndex = 0;
-
   const { state, isAnimating, flippingCard, performAction, startNextRound, resetGame } =
     useGame(initialState, { playerId });
+
+  // 設定で2人目以降も「人間」にできる（1台を回して遊ぶ）。そのときは、いま番の人が
+  // 操作できるようにする。0番に固定していたので、2人目の番で何も押せず止まっていた。
+  // このゲームの手札は引き取った札で、もともと全員に見えているので、隠す画面は要らない。
+  const several = state.players.filter((p) => p.type === 'human').length > 1;
+  const humanPlayerIndex =
+    several && state.players[state.currentPlayerIndex].type === 'human'
+      ? state.currentPlayerIndex
+      : 0;
 
   // あそびかた。遊んでいる最中にも開けるようにしておく
   const [showRules, setShowRules] = useState(false);
@@ -171,7 +177,7 @@ function ActiveGame({ initialState, playerId, onReturnToMenu }: ActiveGameProps)
       {state.phase === 'game_end' && (
         <GameEndScreen
           state={state}
-          humanPlayerIndex={humanPlayerIndex}
+          humanPlayerIndex={several ? -1 : 0}
           onPlayAgain={resetGame}
           onReturnToMenu={onReturnToMenu}
         />
