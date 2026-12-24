@@ -17,6 +17,7 @@ import {
   equalTo,
   type Database,
 } from 'firebase/database';
+import { addPlayer, JoinError } from './seats';
 
 import type { GameSettings, GameState, Room, OnlinePlayer, PlayerSetupConfig } from '@/types/game';
 
@@ -37,7 +38,12 @@ const isConfigured = _dbUrl.startsWith('https://') && _dbUrl.includes('firebasei
 
 let db: Database | null = null;
 
-function getDb(): Database | null {
+/** 部屋のデータの置き場所 */
+export function roomPath(roomId: string): string {
+  return `pageone/rooms/${roomId}`;
+}
+
+export function getDb(): Database | null {
   if (!isConfigured) return null;
   if (db) return db;
   if (typeof window === 'undefined') return null;
@@ -109,6 +115,7 @@ function mapToRoom(id: string, data: Record<string, any>): Room {
     // Fall back to first player's name for rooms created before hostName was added
     hostName:  data.hostName || players[0]?.name || '',
     createdAt: data.createdAt ?? 0,
+    away:      data.away ?? {},
   };
 }
 
@@ -150,8 +157,9 @@ export async function createRoom(
   return mapToRoom(newRoomRef.key!, roomData);
 }
 
-// ─── joinRoom (by room code) ──────────────────────────────────────────────────
+// ─── joinRoom ─────────────────────────────────────────────────────────────────
 
+/** コードで入る。入れないわけは JoinError で返す */
 export async function joinRoom(
   code: string,
   playerId: string,
@@ -160,30 +168,12 @@ export async function joinRoom(
 ): Promise<Room | null> {
   const database = getDb();
   if (!database) return null;
-
-  const codeSnap = await get(ref(database, `pageone/roomCodes/${code.toUpperCase()}`));
-  if (!codeSnap.exists()) return null;
-  const roomId = codeSnap.val() as string;
-
-  const roomSnap = await get(ref(database, `pageone/rooms/${roomId}`));
-  if (!roomSnap.exists()) return null;
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const data = roomSnap.val() as Record<string, any>;
-  if (data.status !== 'waiting') return null;
-  if (data.password && data.password !== password) return null;
-
-  const players = [
-    ...(Array.isArray(data.players) ? data.players : Object.values(data.players ?? {})),
-    { id: playerId, name: playerName, isHost: false, isReady: false },
-  ];
-
-  await update(ref(database, `pageone/rooms/${roomId}`), { players });
-  return mapToRoom(roomId, { ...data, players });
+  const snap = await get(ref(database, `pageone/roomCodes/${code.toUpperCase()}`));
+  if (!snap.exists()) throw new JoinError('ルームが見つかりません。コードを確認してください。');
+  return joinRoomById(snap.val() as string, playerId, playerName, password);
 }
 
-// ─── joinRoomById (from room list) ────────────────────────────────────────────
-
+/** 一覧から入る */
 export async function joinRoomById(
   roomId: string,
   playerId: string,
@@ -193,31 +183,25 @@ export async function joinRoomById(
   const database = getDb();
   if (!database) return null;
 
-  try {
-    const roomSnap = await get(ref(database, `pageone/rooms/${roomId}`));
-    if (!roomSnap.exists()) return null;
+  const roomSnap = await get(ref(database, roomPath(roomId)));
+  if (!roomSnap.exists()) throw new JoinError('ルームが見つかりません。コードを確認してください。');
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const data = roomSnap.val() as Record<string, any>;
-    if (data.status !== 'waiting') return null;
-    if (data.password && data.password !== password) return null;
-
-    const existingPlayers: OnlinePlayer[] = Array.isArray(data.players)
-      ? data.players
-      : Object.values(data.players ?? {});
-    if (existingPlayers.length >= (data.settings?.playerCount ?? 4)) return null;
-
-    const players = [
-      ...existingPlayers,
-      { id: playerId, name: playerName, isHost: false, isReady: false },
-    ];
-
-    await update(ref(database, `pageone/rooms/${roomId}`), { players });
-    return mapToRoom(roomId, { ...data, players });
-  } catch (err) {
-    console.error('[firebase] joinRoomById error:', err);
-    return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data = roomSnap.val() as Record<string, any>;
+  if (data.status !== 'waiting') throw new JoinError('この部屋の対戦は、もう始まっているか終わっています。');
+  if (data.password && data.password !== password) {
+    throw new JoinError(password
+      ? 'パスワードが違います。'
+      : 'この部屋にはパスワードがあります。部屋を作った人に聞いて入れてください。');
   }
+
+  const players = await addPlayer(
+    roomId,
+    { id: playerId, name: playerName, isHost: false, isReady: false },
+    data.settings?.playerCount ?? 4,
+  );
+  if (!players) throw new JoinError('この部屋は満員です。');
+  return mapToRoom(roomId, { ...data, players });
 }
 
 // ─── getRoom ──────────────────────────────────────────────────────────────────
@@ -284,6 +268,7 @@ export function subscribeToRoom(
 
 export function subscribeToRoomList(
   callback: (rooms: Room[]) => void,
+  onError?: () => void,
 ): { unsubscribe: () => void } | null {
   const database = getDb();
   if (!database) return null;
@@ -314,6 +299,9 @@ export function subscribeToRoomList(
 
     rooms.sort((a, b) => b.createdAt - a.createdAt);
     callback(rooms);
+  }, (err) => {
+    console.error('[firebase] subscribeToRoomList error:', err);
+    onError?.();
   });
 
   return { unsubscribe };

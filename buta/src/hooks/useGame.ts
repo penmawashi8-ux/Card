@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import type { GameState, FlippingCardInfo } from '@/types/game';
 import { playCard, startNextRound as gameStartNextRound, initializeGame } from '@/lib/gameLogic';
 import { getCpuDecision } from '@/lib/cpuAI';
+import { driverWait, isCpuSeat } from '@/lib/seats';
 import { soundManager } from '@/lib/sounds';
 import { updateGameState, subscribeToRoom } from '@/lib/supabase';
 
@@ -12,6 +13,8 @@ import { updateGameState, subscribeToRoom } from '@/lib/supabase';
 interface UseGameOptions {
   playerId: string;
   roomId?: string;
+  seat?: number;
+  awaySeats?: number[];
 }
 
 interface UseGameReturn {
@@ -27,11 +30,13 @@ interface UseGameReturn {
   resetGame: () => void;
 }
 
+const NO_SEATS: number[] = [];
+
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useGame(
   initialState: GameState,
-  { playerId, roomId }: UseGameOptions,
+  { playerId, roomId, seat, awaySeats = NO_SEATS }: UseGameOptions,
 ): UseGameReturn {
   const [state, setState] = useState<GameState>(initialState);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -43,6 +48,11 @@ export function useGame(
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  // いない人の席は CPU が打つ
+  const awayKey = awaySeats.join();
+  const awayRef = useRef(awaySeats);
+  useEffect(() => { awayRef.current = awaySeats; });
 
   // ── Online sync: subscribe to room changes ──────────────────────────────
   useEffect(() => {
@@ -68,14 +78,13 @@ export function useGame(
   useEffect(() => {
     if (state.phase !== 'playing') return;
 
-    const currentPlayer = state.players[state.currentPlayerIndex];
-    if (currentPlayer.type !== 'cpu') return;
+    if (!isCpuSeat(state, state.currentPlayerIndex, awayRef.current)) return;
 
-    const delay = 800 + Math.random() * 400;
+    const delay = 800 + Math.random() * 400 + driverWait(state, roomId ? seat : undefined, awayRef.current);
     const timer = setTimeout(() => {
       const latest = stateRef.current;
       if (latest.phase !== 'playing') return;
-      if (latest.players[latest.currentPlayerIndex].type !== 'cpu') return;
+      if (!isCpuSeat(latest, latest.currentPlayerIndex, awayRef.current)) return;
       try {
         const decision = getCpuDecision(latest);
         performActionInternal(latest, decision.source, decision.circleIndex, decision.handCardId);
@@ -86,7 +95,7 @@ export function useGame(
 
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.currentPlayerIndex, state.phase]);
+  }, [state.currentPlayerIndex, state.phase, seat, awayKey]);
 
   // ── Core action performer ───────────────────────────────────────────────
 

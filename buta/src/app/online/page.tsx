@@ -6,6 +6,7 @@ import Link from 'next/link';
 import type { GameSettings } from '@/types/game';
 import { RoomLobby } from '@/components/RoomLobby';
 import { isSupabaseEnabled, createRoom, joinRoom } from '@/lib/supabase';
+import { JoinError } from '@/lib/seats';
 import { rememberPlayerId, recallPlayerId } from '@/lib/playerId';
 
 export default function OnlinePage() {
@@ -35,19 +36,23 @@ export default function OnlinePage() {
     }
   }
 
-  async function handleJoinRoom(code: string, playerName: string) {
+  async function handleJoinRoom(code: string, playerName: string, password?: string) {
     setErrorMsg(null);
     setLoading(true);
     try {
       const playerId = `player-${Math.random().toString(36).slice(2, 9)}`;
       rememberPlayerId(playerId);
-      const room = await joinRoom(code, playerId, playerName);
+      const room = await joinRoom(code, playerId, playerName, password);
       if (!room) {
         setErrorMsg('ルームが見つかりません。コードを確認してください。');
         return;
       }
       router.push(`/online/${room.id}`);
     } catch (err) {
+      if (err instanceof JoinError) {
+        setErrorMsg(err.message);
+        return;
+      }
       console.error('[OnlinePage] joinRoom error:', err);
       setErrorMsg('ルームへの参加中にエラーが発生しました。');
     } finally {

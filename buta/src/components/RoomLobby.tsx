@@ -16,7 +16,7 @@ function generateRandomName(): string {
 
 interface RoomLobbyProps {
   onCreateRoom: (playerName: string, settings: GameSettings, maxPlayers: number, password?: string) => void;
-  onJoinRoom: (code: string, playerName: string) => void;
+  onJoinRoom: (code: string, playerName: string, password?: string) => void;
   isSupabaseEnabled: boolean;
 }
 
@@ -41,6 +41,7 @@ export function RoomLobby({
   // Join by code (fallback)
   const [joinCode, setJoinCode] = useState('');
   const [joinName, setJoinName] = useState('');
+  const [joinPassword, setJoinPassword] = useState('');
 
   // 下ネタの名前は、同じ部屋の人の画面にそのまま出てしまうので入力の時点で止める
   const createNg = nameError(createName);
@@ -269,6 +270,20 @@ export function RoomLobby({
             />
           </div>
 
+          <div>
+            <label className="block text-[#5c4733] text-xs mb-1.5">
+              パスワード<span className="ml-1">— ある部屋だけ</span>
+            </label>
+            <input
+              type="text"
+              value={joinPassword}
+              onChange={(e) => setJoinPassword(e.target.value)}
+              maxLength={20}
+              placeholder="なければ空白のまま"
+              className="w-full bg-[#fffaf0] text-[#4a3524] placeholder-[#8a7050] rounded-lg px-3 py-2 text-sm border-2 border-[#4a3524] focus:border-[#d8a01a] focus:outline-none"
+            />
+          </div>
+
           {joinNg && (
             <p className="text-[#c0392f] text-xs leading-relaxed">{joinNg}</p>
           )}
@@ -277,7 +292,7 @@ export function RoomLobby({
             type="button"
             onClick={() =>
               joinCode.length >= 4 &&
-              onJoinRoom(joinCode, joinName.trim() || generateRandomName())
+              onJoinRoom(joinCode, joinName.trim() || generateRandomName(), joinPassword.trim() || undefined)
             }
             disabled={joinCode.length < 4 || !!joinNg}
             className="w-full py-3 bg-[#fdeec9] hover:bg-[#fdeec9] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed text-[#4a3524] font-bold rounded-xl transition-all"

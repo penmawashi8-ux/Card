@@ -83,6 +83,7 @@ function mapToRoom(id: string, data: Record<string, any>): Room {
     isPublic:  data.isPublic ?? true,
     hostName:  safeName(data.hostName || clean[0]?.name || '', ''),
     createdAt: data.createdAt ?? 0,
+    away:      data.away ?? {},
   };
 }
 

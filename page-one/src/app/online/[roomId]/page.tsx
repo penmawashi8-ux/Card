@@ -18,6 +18,7 @@ import RoundEndScreen from '@/components/RoundEndScreen';
 import GameEndScreen from '@/components/GameEndScreen';
 import type { Suit } from '@/types/game';
 import { rememberPlayerId, recallPlayerId } from '@/lib/playerId';
+import { leaveGame, leaveWaiting, useAwaySeats, useMySeat } from '@/lib/seats';
 
 export default function OnlineRoomPage() {
   const router = useRouter();
@@ -76,6 +77,10 @@ export default function OnlineRoomPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId]);
 
+  const joined = !!room?.players.some((p) => p.id === playerId);
+  useMySeat(roomId ?? '', playerId, joined);
+  const awaySeats = useAwaySeats(room?.players ?? [], room?.away ?? {}, playerId);
+
   if (loading) {
     return (
       <div className="min-h-screen felt-table flex items-center justify-center">
@@ -122,13 +127,29 @@ export default function OnlineRoomPage() {
           const state = initializeGame(room.settings, allPlayers.slice(0, room.settings.playerCount));
           await updateGameState(room.id, state);
         }}
-        onLeave={() => router.push('/online')}
+        awaySeats={awaySeats}
+        onLeave={() => {
+          void leaveWaiting(room.id, playerId);
+          router.push('/online');
+        }}
       />
     );
   }
 
-  const myRoomPlayer = room.players.find((rp) => rp.id === playerId);
-  const playerIndex = myRoomPlayer ? room.players.indexOf(myRoomPlayer) : 0;
+  // 部屋の人でなければ、だれかの席に座らせずに断る
+  const playerIndex = room.players.findIndex((rp) => rp.id === playerId);
+  if (playerIndex < 0 || playerIndex >= room.gameState.players.length) {
+    return (
+      <div className="min-h-screen felt-table flex items-center justify-center p-4">
+        <div className="glass p-8 max-w-sm w-full text-center">
+          <p className="text-[#4a3524] mb-6">この部屋の対戦は、もう始まっています。</p>
+          <button onClick={() => router.push('/online')} className="btn-primary w-full">
+            ロビーへ戻る
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <ActiveOnlineGame
@@ -136,7 +157,11 @@ export default function OnlineRoomPage() {
       humanPlayerIndex={playerIndex}
       playerId={playerId}
       roomId={room.id}
-      onReturnToLobby={() => router.push('/online')}
+      awaySeats={awaySeats}
+      onReturnToLobby={() => {
+        void leaveGame(room.id, playerId);
+        router.push('/online');
+      }}
     />
   );
 }
@@ -147,10 +172,11 @@ interface WaitingRoomProps {
   room: Room;
   playerId: string;
   onStartGame: () => void;
+  awaySeats: number[];
   onLeave: () => void;
 }
 
-function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps) {
+function WaitingRoom({ room, playerId, onStartGame, awaySeats, onLeave }: WaitingRoomProps) {
   const isHost = room.players.find((p) => p.id === playerId)?.isHost ?? false;
 
   return (
@@ -169,10 +195,11 @@ function WaitingRoom({ room, playerId, onStartGame, onLeave }: WaitingRoomProps)
             参加者 ({room.players.length}/{room.settings.playerCount}人)
           </p>
           <div className="space-y-2">
-            {room.players.map((p) => (
+            {room.players.map((p, seat) => (
               <div key={p.id} className="flex items-center gap-2 bg-[#fffaf0] rounded-lg px-3 py-2">
                 <Icon name={p.isHost ? 'crown' : 'user'} size={14} />
                 <span className="text-[#4a3524] text-sm flex-1">{p.name}</span>
+                {awaySeats.includes(seat) && <span className="text-xs text-[#5c4733]">切断中</span>}
                 {p.id === playerId && <span className="text-xs text-[#5c4733]">あなた</span>}
               </div>
             ))}
@@ -223,6 +250,7 @@ interface ActiveOnlineGameProps {
   humanPlayerIndex: number;
   playerId: string;
   roomId: string;
+  awaySeats: number[];
   onReturnToLobby: () => void;
 }
 
@@ -231,6 +259,7 @@ function ActiveOnlineGame({
   humanPlayerIndex,
   playerId,
   roomId,
+  awaySeats,
   onReturnToLobby,
 }: ActiveOnlineGameProps) {
   const {
@@ -240,7 +269,7 @@ function ActiveOnlineGame({
     onDeclarePageOne,
     onContinueAfterRound,
     onResetGame,
-  } = useGame(initialState, { playerId, roomId });
+  } = useGame(initialState, { playerId, roomId, seat: humanPlayerIndex, awaySeats });
 
   // Mark room as finished when game ends so it disappears from the room list
   useEffect(() => {
@@ -268,6 +297,12 @@ function ActiveOnlineGame({
           退出
         </button>
       </div>
+
+      {awaySeats.length > 0 && state.phase !== 'game_end' && (
+        <p role="status" className="shrink-0 bg-[#ffd277] text-[#4a3524] text-xs text-center px-3 py-1">
+          {awaySeats.map((i) => state.players[i]?.name).filter(Boolean).join('、')}がいないので、CPUが代わりに打ちます
+        </p>
+      )}
 
       <main className="flex-1 min-h-0">
         <GameBoard

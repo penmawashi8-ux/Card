@@ -18,6 +18,7 @@ import {
   hasPlayableCard,
 } from '@/lib/gameLogic';
 import { chooseCpuCard, chooseCpuSuit } from '@/lib/cpuAI';
+import { driverWait, isCpuSeat } from '@/lib/seats';
 import { soundManager } from '@/lib/sounds';
 import { updateGameState, subscribeToRoom } from '@/lib/firebase';
 
@@ -32,16 +33,26 @@ interface UseGameReturn {
   onResetGame: () => void;
 }
 
+const NO_SEATS: number[] = [];
+
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useGame(
   initialState: GameState,
-  options?: { roomId?: string; playerId?: string }
+  options?: { roomId?: string; playerId?: string; seat?: number; awaySeats?: number[] }
 ): UseGameReturn {
   const [state, setState] = useState<GameState>(initialState);
   const stateRef = useRef<GameState>(initialState);
 
   const roomId = options?.roomId;
+  const seat = roomId ? options?.seat : undefined;
+
+  // いない人の席は CPU が打つ。タイマーの中からも最新を見るので ref にも持つ
+  const awaySeats = options?.awaySeats ?? NO_SEATS;
+  const awayKey = awaySeats.join();
+  const awayRef = useRef(awaySeats);
+  useEffect(() => { awayRef.current = awaySeats; });
+  const isCpuTurn = (s: GameState) => isCpuSeat(s, s.currentPlayerIndex, awayRef.current);
 
   // Keep stateRef in sync
   useEffect(() => {
@@ -86,7 +97,7 @@ export function useGame(
       // Check if player can now play (drawn a matching card)
       if (hasPlayableCard(player, s.currentTrick)) {
         // For CPU: auto-play the card immediately
-        if (player.type === 'cpu') {
+        if (isCpuTurn(s)) {
           let nextState: GameState;
           try {
             const cardId = chooseCpuCard({ ...s, phase: 'following' });
@@ -118,10 +129,10 @@ export function useGame(
       }
       soundManager.playCardDraw();
       applyState(newState);
-    }, 500);
+    }, 500 + driverWait(current, seat, awayRef.current));
 
     return () => clearTimeout(timer);
-  }, [state.phase, state.drawnCardsThisTurn, state.drawingPlayerId, applyState]);
+  }, [state.phase, state.drawnCardsThisTurn, state.drawingPlayerId, applyState, seat, awayKey]);
 
   // ── CPU turn automation ─────────────────────────────────────────────────
   useEffect(() => {
@@ -129,16 +140,15 @@ export function useGame(
 
     // Only act on CPU phases
     if (s.phase !== 'leading' && s.phase !== 'following' && s.phase !== 'joker_suit_declare') return;
-    const player = s.players[s.currentPlayerIndex];
-    if (player.type !== 'cpu') return;
+    if (!isCpuTurn(s)) return;
 
-    const delay = 800 + Math.random() * 400;
+    const delay = 800 + Math.random() * 400 + driverWait(s, seat, awayRef.current);
 
     const timer = setTimeout(() => {
       const current = stateRef.current;
       if (current.phase !== 'leading' && current.phase !== 'following' && current.phase !== 'joker_suit_declare') return;
       const cp = current.players[current.currentPlayerIndex];
-      if (cp.type !== 'cpu') return;
+      if (!isCpuTurn(current)) return;
 
       try {
         if (current.phase === 'joker_suit_declare') {
@@ -175,7 +185,7 @@ export function useGame(
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [state.phase, state.currentPlayerIndex, applyState]);
+  }, [state.phase, state.currentPlayerIndex, applyState, seat, awayKey]);
 
   // ── Trick result auto-advance ─────────────────────────────────────────
   useEffect(() => {
@@ -195,50 +205,46 @@ export function useGame(
       } catch (err) {
         console.error('[useGame] advanceAfterTrickResult error:', err);
       }
-    }, 2000);
+    }, 2000 + driverWait(state, seat, awayRef.current));
 
     return () => clearTimeout(timer);
-  }, [state.phase, applyState]);
+  }, [state.phase, applyState, seat, awayKey]);
 
   // ── Auto page_one_pending for CPU ─────────────────────────────────────
   useEffect(() => {
     if (state.phase !== 'page_one_pending') return;
-    const player = state.players[state.currentPlayerIndex];
-    if (player.type !== 'cpu') return;
+    if (!isCpuTurn(state)) return;
 
     const timer = setTimeout(() => {
       const current = stateRef.current;
       if (current.phase !== 'page_one_pending') return;
-      const cp = current.players[current.currentPlayerIndex];
-      if (cp.type !== 'cpu') return;
+      if (!isCpuTurn(current)) return;
       soundManager.playPageOne();
       const next = declarePageOne(current);
       applyState(next);
-    }, 600);
+    }, 600 + driverWait(state, seat, awayRef.current));
 
     return () => clearTimeout(timer);
-  }, [state.phase, state.currentPlayerIndex, applyState]);
+  }, [state.phase, state.currentPlayerIndex, applyState, seat, awayKey]);
 
   // ── 2秒以内に宣言しなければ人間プレイヤーにペナルティ ─────────────
   useEffect(() => {
     if (state.phase !== 'page_one_pending') return;
-    const player = state.players[state.currentPlayerIndex];
-    if (player.type === 'cpu') return;
+    if (isCpuTurn(state)) return;
     // オンラインモードでは自分のプレイヤーのみが実行する
-    if (roomId && player.id !== options?.playerId) return;
+    if (seat !== undefined && state.currentPlayerIndex !== seat) return;
 
     const timer = setTimeout(() => {
       const current = stateRef.current;
       if (current.phase !== 'page_one_pending') return;
-      const p = current.players[current.currentPlayerIndex];
-      if (p.type === 'cpu') return;
-      if (roomId && p.id !== options?.playerId) return;
+      if (isCpuTurn(current)) return;
+      if (seat !== undefined && current.currentPlayerIndex !== seat) return;
       const next = applyPageOnePenaltyAndAdvance(current);
       applyState(next);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [state.phase, state.currentPlayerIndex, applyState, roomId, options?.playerId]);
+  }, [state.phase, state.currentPlayerIndex, applyState, seat, awayKey]);
 
   // ── Public actions ───────────────────────────────────────────────────
 

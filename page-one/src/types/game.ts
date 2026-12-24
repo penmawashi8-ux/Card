@@ -118,6 +118,7 @@ export interface Room {
   isPublic: boolean;
   hostName: string;
   createdAt: number;     // Unix ms timestamp
+  away: Record<string, number>; // 席を外している人（id → 時刻）。lib/seats.ts
 }
 
 // ─── Setup Config ─────────────────────────────────────────────────────────────

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { Room } from '@/types/game';
 import { isFirebaseEnabled, subscribeToRoomList, joinRoomById } from '@/lib/firebase';
+import { JoinError } from '@/lib/seats';
 import { rememberPlayerId, recallPlayerId } from '@/lib/playerId';
 
 const RANDOM_NAMES = ['さくら', 'ひろし', 'ゆき', 'けんじ', 'あいこ', 'たろう', 'はな', 'しょうた'];
@@ -26,6 +27,7 @@ export default function RoomsPage() {
 
   const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   const [expandedRoomId, setExpandedRoomId] = useState<string | null>(null);
   const [joinName, setJoinName] = useState('');
@@ -38,11 +40,16 @@ export default function RoomsPage() {
       setLoading(false);
       return;
     }
+    const fail = () => { setFailed(true); setLoading(false); };
+    // つながらないと何も返ってこない。待たせたままにしない（つながれば表示は直る）
+    const timer = setTimeout(fail, 12_000);
     const sub = subscribeToRoomList((updated) => {
+      clearTimeout(timer);
+      setFailed(false);
       setRooms(updated);
       setLoading(false);
-    });
-    return () => { sub?.unsubscribe(); };
+    }, () => { clearTimeout(timer); fail(); });
+    return () => { clearTimeout(timer); sub?.unsubscribe(); };
   }, []);
 
   function openRoom(roomId: string) {
@@ -66,8 +73,8 @@ export default function RoomsPage() {
         return;
       }
       router.push(`/online/${result.id}`);
-    } catch {
-      setJoinError('参加中にエラーが発生しました。');
+    } catch (err) {
+      setJoinError(err instanceof JoinError ? err.message : '参加中にエラーが発生しました。');
     } finally {
       setJoining(false);
     }
@@ -89,7 +96,7 @@ export default function RoomsPage() {
             <h1 className="text-xl font-bold text-[#4a3524]">野良対戦</h1>
             <p className="text-[#5c4733] text-xs mt-0.5">待機中のルームに参加しよう</p>
           </div>
-          {!loading && (
+          {!loading && !failed && (
             <div className="flex items-center gap-1.5 text-[#5c4733] text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2f8c43] animate-pulse" />
               リアルタイム更新中
@@ -114,7 +121,14 @@ export default function RoomsPage() {
         )}
 
         {/* Empty state */}
-        {isFirebaseEnabled && !loading && rooms.length === 0 && (
+        {isFirebaseEnabled && failed && (
+          <div role="alert" className="bg-[#ffe9a8] border-2 border-[#4a3524] rounded-2xl p-6 text-center">
+            <p className="text-[#4a3524] text-sm">いまオンライン対戦につながりません。</p>
+            <p className="text-[#5c4733] text-xs mt-1">時間をおいて、もう一度開いてみてください。CPU対戦は遊べます。</p>
+          </div>
+        )}
+
+        {isFirebaseEnabled && !loading && !failed && rooms.length === 0 && (
           <div className="bg-[#fffaf0] border-2 border-[#4a3524] rounded-2xl p-8 text-center">
             <div className="text-4xl mb-3">🃏</div>
             <p className="text-[#5c4733] text-sm mb-1">現在募集中のルームはありません</p>
