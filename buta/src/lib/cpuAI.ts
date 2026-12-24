@@ -80,50 +80,44 @@ function normalDecision(state: GameState): CpuDecision {
 }
 
 // ─── Hard AI ─────────────────────────────────────────────────────────────────
-// Play the safest hand card based on suit frequency in the pile; if no safe
-// hand card exists, flip from circle.  "Safest" = card whose suit is least
-// represented in the central pile (lower risk if opponent flips same suit next).
+// 1. 手札の枚数がだれよりも少ないか同じなら、輪からめくってラウンドの終わりを早める。
+// 2. そうでなければ、いま出して安全な手札を出す。どのマークから出すかは、
+//    次の人の手札が空なら（次の人は必ずめくるので）輪にいちばん多く残っているマーク、
+//    手札があるなら自分の手札にいちばん多いマーク。
+// 3. 安全な手札がなければめくる。
+// どの手がどれだけ勝つかは SKULL リポジトリの hub/analysis/pig-tail で数えている。
+// 見ているのは、表向きになった札だけ（輪の中身や並びは見ていない）。
 
 function hardDecision(state: GameState): CpuDecision {
+  const n = state.players.length;
   const player = state.players[state.currentPlayerIndex];
   const topCard = getTopCard(state);
   const circleIndices = getCircleCardIndices(state);
 
-  if (canPlayFromHand(state) && topCard) {
-    // Find all hand cards that are safe to play right now
+  const others = state.players.filter((_, i) => i !== state.currentPlayerIndex);
+  const isLowest = others.every((p) => player.hand.length <= p.hand.length);
+
+  if (!isLowest || circleIndices.length === 0) {
     const safeCards = player.hand.filter(
       (c) => !checkPenalty(c, topCard, state.settings),
     );
-
     if (safeCards.length > 0) {
-      // Among safe cards pick the one whose suit appears MOST in the circle
-      // (we know those suits, making them safer to play – opponents are less
-      // likely to match immediately after us on the next flip).
-      const suitScore = buildSuitRiskScore(state);
-      const best = safeCards.reduce(
-        (prev: Card, curr: Card) =>
-          suitScore[curr.suit] <= suitScore[prev.suit] ? curr : prev,
-        safeCards[0],
-      );
-      return { source: 'hand', handCardId: best.id };
+      const next = state.players[(state.currentPlayerIndex + 1) % n];
+      const score =
+        next.hand.length === 0 ? countLeftInCircle(state) : countSuits(player.hand);
+      const top = Math.max(...safeCards.map((c) => score[c.suit]));
+      const best = safeCards.filter((c) => score[c.suit] === top);
+      return { source: 'hand', handCardId: best[Math.floor(Math.random() * best.length)].id };
     }
   }
 
   if (circleIndices.length > 0) {
-    // No safe hand card → flip from circle (unknown, so random)
     const idx = circleIndices[Math.floor(Math.random() * circleIndices.length)];
     return { source: 'circle', circleIndex: idx };
   }
 
-  // Last resort: play any hand card (least risky suit)
   if (player.hand.length > 0) {
-    const suitScore = buildSuitRiskScore(state);
-    const best = player.hand.reduce(
-      (prev: Card, curr: Card) =>
-        suitScore[curr.suit] <= suitScore[prev.suit] ? curr : prev,
-      player.hand[0],
-    );
-    return { source: 'hand', handCardId: best.id };
+    return { source: 'hand', handCardId: player.hand[0].id };
   }
 
   // Should never reach here in a valid game state
@@ -132,21 +126,19 @@ function hardDecision(state: GameState): CpuDecision {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/**
- * Returns a risk score per suit based on how many cards of that suit are
- * already in the central pile.  Higher score = riskier to play (because the
- * pile is "heavy" with that suit, so future players are also more likely to
- * match it).
- */
-function buildSuitRiskScore(state: GameState): Record<Suit, number> {
-  const score: Record<Suit, number> = {
-    hearts:   0,
-    diamonds: 0,
-    clubs:    0,
-    spades:   0,
+function countSuits(cards: Card[]): Record<Suit, number> {
+  const count: Record<Suit, number> = { hearts: 0, diamonds: 0, clubs: 0, spades: 0 };
+  for (const c of cards) count[c.suit]++;
+  return count;
+}
+
+/** 輪に残っているマークごとの枚数。表に出た札（中央の山と全員の手札）を13枚から引いて求める。 */
+function countLeftInCircle(state: GameState): Record<Suit, number> {
+  const seen = countSuits([...state.centralPile, ...state.players.flatMap((p) => p.hand)]);
+  return {
+    hearts: 13 - seen.hearts,
+    diamonds: 13 - seen.diamonds,
+    clubs: 13 - seen.clubs,
+    spades: 13 - seen.spades,
   };
-  for (const card of state.centralPile) {
-    score[card.suit]++;
-  }
-  return score;
 }
