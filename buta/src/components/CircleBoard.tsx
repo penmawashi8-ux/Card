@@ -107,7 +107,7 @@ export default function CircleBoard({
 
   return (
     <div
-      className="relative w-full"
+      className="relative isolate w-full"
       style={{ paddingBottom: '60%' }}
       aria-label="円形に並んだ台札"
     >
@@ -124,7 +124,12 @@ export default function CircleBoard({
         return (
           <div
             key={idx}
-            className="absolute transform -translate-x-1/2 -translate-y-1/2"
+            // めくった跡の空き枠は、残っている札の下に敷き、指も通す。
+            // 札は重なって並ぶので、上に残すと隣の札がかくれて押せなくなる。
+            // 指を受けるのは札そのものだけ（下の CardBack で戻している）。
+            className={`absolute transform -translate-x-1/2 -translate-y-1/2 pointer-events-none ${
+              isFlipping ? 'z-20' : hasCard ? 'z-10' : ''
+            }`}
             style={{ left: `${x}%`, top: `${y}%` }}
           >
             {isFlipping ? (
@@ -134,13 +139,13 @@ export default function CircleBoard({
                 size="sm"
                 disabled={!canClick}
                 className={[
-                  canClick ? 'cursor-pointer' : 'cursor-default pointer-events-none',
+                  canClick ? 'cursor-pointer pointer-events-auto' : 'cursor-default',
                   showPulse ? 'animate-pulse-subtle' : '',
                 ].join(' ')}
                 onClick={canClick ? () => onCardClick(idx) : undefined}
               />
             ) : (
-              /* Empty slot – pointer-events-none so it never blocks card taps */
+              /* Empty slot */
               <div
                 className="w-10 h-14 rounded-lg border-2 border-dashed border-[#4a3524] bg-[#fffaf0] pointer-events-none"
                 aria-label={`Empty slot ${idx}`}
@@ -151,7 +156,7 @@ export default function CircleBoard({
       })}
 
       {/* Remaining card count badge */}
-      <div className="absolute bottom-0 right-0 z-20 rounded-full bg-[#fffaf0] px-2 py-0.5 text-[#5c4733] text-xs">
+      <div className="absolute bottom-0 right-0 z-20 pointer-events-none rounded-full bg-[#fffaf0] px-2 py-0.5 text-[#5c4733] text-xs">
         残り {availableIndices.size} / {total} 枚
       </div>
     </div>

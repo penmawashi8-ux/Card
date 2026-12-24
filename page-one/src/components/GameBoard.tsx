@@ -74,7 +74,7 @@ export default function GameBoard({
     .filter(({ idx }) => idx !== humanPlayerIndex);
 
   return (
-    <div className="h-dvh flex flex-col felt-table overflow-hidden select-none">
+    <div className="h-full flex flex-col felt-table overflow-hidden select-none">
 
       {/* ── Top bar ─────────────────────────────────────────────── */}
       <div className="shrink-0 flex items-center justify-between px-3 py-1.5 bg-[#fdeec9] gap-2">

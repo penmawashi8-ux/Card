@@ -123,7 +123,8 @@ export default function GameBoard({
 
         {/* Central pile overlay – centered within the circle area */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="pointer-events-auto">
+          {/* 台札は押す物ではないので指を通す。せまい画面では円の札に少し重なる */}
+          <div>
             <CentralPile pile={state.centralPile} isPenaltyAnimation={isPenaltyAnim} />
           </div>
         </div>

@@ -81,10 +81,11 @@ function ActiveGame({ initialState, onReturnToMenu }: ActiveGameProps) {
     onResetGame,
   } = useGame(initialState);
 
+  // 上の帯とゲームを合わせて、ちょうど1画面にする。はみ出すと手札の下が切れる
   return (
-    <div className="min-h-screen felt-table relative">
+    <div className="h-dvh flex flex-col felt-table relative">
       {/* Top navigation bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-[#fdeec9] border-b border-[#4a3524]">
+      <div className="shrink-0 z-30 flex items-center justify-between px-4 py-2 bg-[#fdeec9] border-b border-[#4a3524]">
         <div className="flex items-center gap-2">
           <span className="text-[#4a3524] font-bold text-lg hidden sm:block">ページワン</span>
         </div>
@@ -97,7 +98,7 @@ function ActiveGame({ initialState, onReturnToMenu }: ActiveGameProps) {
         </button>
       </div>
 
-      <main>
+      <main className="flex-1 min-h-0">
         <GameBoard
           state={state}
           humanPlayerIndex={humanPlayerIndex}
