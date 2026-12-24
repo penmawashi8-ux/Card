@@ -10,6 +10,7 @@ import {
   applyPageOnePenaltyAndAdvance,
   checkAndAutoPageOne,
   drawOneCard,
+  passWithoutCards,
   startDrawing,
   advanceAfterTrickResult,
   startNextRound as gameStartNextRound,
@@ -111,8 +112,8 @@ export function useGame(
       // Draw one more card
       const { newState, drawnCard } = drawOneCard(s);
       if (!drawnCard) {
-        // No cards left to draw - play any card (shouldn't normally happen)
-        applyState({ ...newState, phase: 'following' });
+        // 山札も捨て札も空。引けないので、この周は休む
+        applyState(passWithoutCards(newState));
         return;
       }
       soundManager.playCardDraw();

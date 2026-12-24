@@ -42,6 +42,7 @@ export interface Trick {
   cards: TrickCard[];         // cards played this trick
   leadPlayerIndex: number;    // seat index of the lead player
   winnerId: string | null;    // playerId of winner
+  passedSeats?: number[];     // 引ける札が1枚も無く、この周を休んだ席
 }
 
 // ─── Game Phase ───────────────────────────────────────────────────────────────

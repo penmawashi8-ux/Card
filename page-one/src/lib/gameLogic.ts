@@ -125,6 +125,16 @@ export function initializeRound(state: GameState): GameState {
   };
 }
 
+/** その席が、この周をもう終えたか（出した、または引ける札が無くて休んだ） */
+function seatDone(trick: Trick, seat: number): boolean {
+  return trick.cards.some((tc) => tc.seatIndex === seat) || (trick.passedSeats?.includes(seat) ?? false);
+}
+
+/** 全員がこの周を終えたか */
+function isTrickComplete(trick: Trick, playerCount: number): boolean {
+  return trick.cards.length + (trick.passedSeats?.length ?? 0) >= playerCount;
+}
+
 export function getEffectiveSuit(trick: Trick): Suit | null {
   return trick.declaredSuit ?? trick.leadSuit;
 }
@@ -263,7 +273,7 @@ export function playFollowCard(state: GameState, cardId: string): GameState {
     };
   }
 
-  if (newTrick.cards.length >= state.players.length) {
+  if (isTrickComplete(newTrick, state.players.length)) {
     return resolveTrick(newState);
   }
 
@@ -319,17 +329,38 @@ export function startDrawing(state: GameState): GameState {
   };
 }
 
+/**
+ * 出せる札が無く、山札も捨て札も空で1枚も引けないとき、この周を休んで次の人へ進む。
+ * 全員の手札がふくらむと起きる。これが無いと、だれも動けずゲームが止まる。
+ */
+export function passWithoutCards(state: GameState): GameState {
+  const seat = state.currentPlayerIndex;
+  const currentTrick: Trick = {
+    ...state.currentTrick,
+    passedSeats: [...(state.currentTrick.passedSeats ?? []), seat],
+  };
+  const next: GameState = {
+    ...state,
+    currentTrick,
+    drawingPlayerId: null,
+    drawnCardsThisTurn: 0,
+  };
+  return isTrickComplete(currentTrick, state.players.length)
+    ? resolveTrick(next)
+    : advanceToNextFollower(next, seat);
+}
+
 function advanceToNextFollower(state: GameState, justPlayedIndex: number): GameState {
   const { players, currentTrick, settings } = state;
   const leadIndex = currentTrick.leadPlayerIndex;
 
   let nextIndex = (justPlayedIndex + 1) % players.length;
 
-  while (nextIndex !== leadIndex && currentTrick.cards.some((tc) => tc.seatIndex === nextIndex)) {
+  while (nextIndex !== leadIndex && seatDone(currentTrick, nextIndex)) {
     nextIndex = (nextIndex + 1) % players.length;
   }
 
-  if (currentTrick.cards.some((tc) => tc.seatIndex === nextIndex)) {
+  if (seatDone(currentTrick, nextIndex)) {
     return resolveTrick({ ...state, currentPlayerIndex: nextIndex });
   }
 
@@ -522,7 +553,7 @@ export function declarePageOne(state: GameState): GameState {
   );
 
   const { currentTrick } = state;
-  const allPlayed = currentTrick.cards.length >= state.players.length;
+  const allPlayed = isTrickComplete(currentTrick, state.players.length);
 
   if (allPlayed) {
     return resolveTrick({ ...state, players: newPlayers });
@@ -594,7 +625,7 @@ export function applyPageOnePenaltyAndAdvance(state: GameState): GameState {
   };
 
   const { currentTrick } = state;
-  const allPlayed = currentTrick.cards.length >= state.players.length;
+  const allPlayed = isTrickComplete(currentTrick, state.players.length);
 
   if (allPlayed) {
     return resolveTrick(penalizedState);
